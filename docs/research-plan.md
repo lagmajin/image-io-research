@@ -1,6 +1,6 @@
 # Research plan
 
-Last updated: 2026-01-01
+Last updated: 2027-01-01
 
 ## 1. Mission
 

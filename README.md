@@ -154,8 +154,8 @@ See [`docs/benchmark-methodology.md`](docs/benchmark-methodology.md).
 ## Initial findings (first baseline)
 
 First warm-cache, synthetic-data measurements on an i7-13700KF / NVMe /
-Windows 11 machine (2026-01-01). Full write-up:
-[`docs/findings/2026-01-01-first-baseline.md`](docs/findings/2026-01-01-first-baseline.md).
+Windows 11 machine (2027-01-01). Full write-up:
+[`docs/findings/2027-01-01-first-baseline.md`](docs/findings/2027-01-01-first-baseline.md).
 
 - Buffered single-file IO is already ~2.2–2.6 GB/s; **fsync costs ~5.7×**
   per 32 MiB file, so durability policy is a first-order export decision.

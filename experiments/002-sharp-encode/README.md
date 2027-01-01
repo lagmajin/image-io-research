@@ -21,8 +21,8 @@ bundled libvips supports it), three paths are measured:
 
 | Scenario prefix | Path | Includes |
 |---|---|---|
-| `encode-buffer:` | raw RGBA → encoded `Buffer` | codec only |
-| `encode-write:` | raw RGBA → `Buffer` → file | codec + write, with split encode/write timings |
+| `encode-buffer:` | raw RGB → encoded `Buffer` | codec only |
+| `encode-write:` | raw RGB → `Buffer` → file | codec + write, with split encode/write timings |
 | `to-file:` | source JPEG → sharp → output file | JPEG decode + transform + encode + write |
 
 Additionally:

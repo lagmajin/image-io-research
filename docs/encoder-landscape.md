@@ -2,7 +2,7 @@
 
 A living map of candidate technologies. Inclusion is not endorsement;
 licenses and patent situations must be checked per use. Last reviewed for
-the initial scaffold (2026-01).
+the initial scaffold (2027-01).
 
 ## 1. Image formats / codecs
 

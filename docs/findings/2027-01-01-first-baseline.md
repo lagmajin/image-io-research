@@ -1,6 +1,6 @@
 # First baseline findings — IO compression & sharp encode
 
-Date: 2026-01-01
+Date: 2027-01-01
 Machine: Windows 11 (10.0.26300), i7-13700KF (16C/24T), 32 GiB RAM, NVMe SSD (V:)
 Runtime: Node v24.14.0; sharp 0.35.6 / libvips 8.18.8
 Data: deterministic **synthetic** patterns/images, warm page cache, local disk.

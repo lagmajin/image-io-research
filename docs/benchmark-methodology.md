@@ -108,8 +108,8 @@ CI runs smoke mode only. Full numbers are produced manually and committed.
   "schema": "image-io-research/bench-result/v1",
   "experiment": "001-node-io-baseline",
   "experimentVersion": "0.1.0",
-  "startedAt": "2026-01-01T12:00:00.000Z",
-  "finishedAt": "2026-01-01T12:05:00.000Z",
+  "startedAt": "2027-01-01T12:00:00.000Z",
+  "finishedAt": "2027-01-01T12:05:00.000Z",
   "environment": {
     "runtime": "node",
     "runtimeVersion": "v24.14.0",
