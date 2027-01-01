@@ -1,0 +1,48 @@
+name: smoke
+
+# Fast correctness checks for every runnable experiment.
+# Full benchmarks are run manually and their results committed; CI only
+# verifies that smoke mode completes successfully on Linux and Windows.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [24]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Experiment 001 — zero-dependency IO baseline
+        run: node experiments/001-node-io-baseline/src/bench.mjs --smoke
+
+      - name: Experiment 002 — install sharp dependencies
+        working-directory: experiments/002-sharp-encode
+        run: npm ci --no-fund --no-audit
+
+      - name: Experiment 002 — sharp encode smoke
+        working-directory: experiments/002-sharp-encode
+        run: node src/bench.mjs --smoke
+
+      - name: Validate committed result JSON files
+        run: node scripts/validate-results.mjs

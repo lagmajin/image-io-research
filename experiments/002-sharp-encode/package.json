@@ -1,0 +1,18 @@
+{
+  "name": "exp-002-sharp-encode",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Experiment 002: image decode/encode/write pipeline benchmarks with sharp and libvips.",
+  "scripts": {
+    "bench": "node src/bench.mjs",
+    "smoke": "node src/bench.mjs --smoke"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "license": "MIT"
+}

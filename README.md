@@ -1,0 +1,186 @@
+# image-io-research
+
+> Research & experiments on **image file IO through compressed export** —
+> discovery → read → decode → pixel processing → encode → write → verify.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D20.19-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Status](https://img.shields.io/badge/status-experimental-orange.svg)](#experiment-index)
+[![Smoke tests](https://github.com/lagmajin/image-io-research/actions/workflows/smoke.yml/badge.svg)](https://github.com/lagmajin/image-io-research/actions/workflows/smoke.yml)
+
+This repository is a working research log. Its goal is to understand, measure,
+and squeeze every millisecond and byte out of image import/export pipelines:
+
+- **IO layer** — directory scanning, open/stat, buffered vs direct IO, memory
+  mapping, async IO (`io_uring` / IOCP / libuv), chunk sizes, write-back and
+  fsync policy, atomic replace.
+- **Codec layer** — JPEG (libjpeg-turbo / mozjpeg), PNG (libpng / oxipng /
+  pngquant), WebP, AVIF (libaom / SVT-AV1 / rav1e), JPEG XL and friends:
+  speed/quality/size trade-offs, SIMD, threading, streaming row output.
+- **Pipeline layer** — overlap read/decode/encode/write, back-pressure,
+  worker threads, batching, caching, deduplication and verification.
+- **Evidence** — every claim should be backed by a reproducible benchmark with
+  recorded environment, parameters, raw JSON and generated summary tables.
+
+It is intentionally language-agnostic. The first experiments use **Node.js**
+(zero-dependency IO measurements and [`sharp`](https://sharp.pixelplumbing.com/)
+/ libvips for codec work) because it gives a fast, scriptable harness. Native
+C/C++/Rust experiments are planned under the same conventions.
+
+---
+
+## 日本語サマリ
+
+画像ファイルの**読み込みから圧縮書き出しまでの IO とコーデック処理**を徹底的に
+研究・実験するリポジトリです。「なんとなく速い」ではなく、計測結果（JSON /
+Markdown）と再現可能な実験コードをセットで残します。
+
+- まずは Node.js で、**依存ゼロのファイル IO / 圧縮パイプライン計測**（実験 001）と、
+  **sharp/libvips による画像エンコード比較**（実験 002）から始めています。
+- 計測の作法は [`docs/benchmark-methodology.md`](docs/benchmark-methodology.md)、
+  最適化の地図は [`docs/io-pipeline.md`](docs/io-pipeline.md)、
+  コーデック候補は [`docs/encoder-landscape.md`](docs/encoder-landscape.md)、
+  全体計画は [`docs/research-plan.md`](docs/research-plan.md) にあります。
+- 実験の追加方法は [`experiments/README.md`](experiments/README.md) を参照してください。
+- 結果は各実験の `results/` に安定したファイル名でコミットしています。
+
+---
+
+## The pipeline under study
+
+```mermaid
+flowchart LR
+    A[Directory scan<br/>discover / stat] --> B[Open file<br/>handle / flags]
+    B --> C[Read bytes<br/>buffered · mmap · async]
+    C --> D[Decode<br/>JPEG/PNG/WebP/AVIF/JXL]
+    D --> E[Pixel work<br/>resize · color · SIMD/GPU]
+    E --> F[Encode<br/>quality · effort · threads]
+    F --> G[Write bytes<br/>chunks · write-back · fsync]
+    G --> H[Atomic replace<br/>temp file → rename]
+    H --> I[Verify<br/>hash · re-decode]
+
+    C -. overlap / prefetch .-> D
+    D -. overlap .-> E
+    E -. overlap .-> F
+    F -. streaming rows .-> G
+```
+
+Each arrow is a place where latency, throughput, CPU, memory or bytes can be
+won or lost. See [`docs/io-pipeline.md`](docs/io-pipeline.md) for the full
+optimization catalog and OS-specific notes (Windows / Linux).
+
+## Repository layout
+
+```
+image-io-research/
+├── README.md                     # this file
+├── LICENSE                       # MIT
+├── CITATION.cff                  # how to cite this research
+├── docs/
+│   ├── research-plan.md          # phases, research questions, experiment matrix
+│   ├── io-pipeline.md            # stage-by-stage optimization map
+│   ├── benchmark-methodology.md  # how measurements must be taken
+│   └── encoder-landscape.md      # formats, encoders, IO libraries
+├── experiments/
+│   ├── README.md                 # experiment index + authoring guide
+│   ├── 001-node-io-baseline/     # zero-dependency file IO + gzip/brotli/zstd
+│   └── 002-sharp-encode/         # decode/encode/write with sharp + libvips
+├── data/                         # datasets (git-ignored except policy README)
+└── results/                      # cross-experiment result notes (optional)
+```
+
+## Quick start
+
+Requirements: **Node.js ≥ 20.19** (developed on Node 24, Windows; CI also runs
+on Ubuntu). No Python or native toolchain is needed for experiments 001–002.
+
+```bash
+git clone https://github.com/lagmajin/image-io-research.git
+cd image-io-research
+
+# Experiment 001 — zero dependencies, runs immediately:
+node experiments/001-node-io-baseline/src/bench.mjs
+
+# Fast smoke check (tiny workload, no result files written):
+npm run smoke:001
+
+# Experiment 002 — sharp / libvips:
+cd experiments/002-sharp-encode
+npm install
+npm run bench          # full benchmark
+npm run smoke          # fast correctness check
+```
+
+From the repository root you can also use:
+
+```bash
+npm run bench:001
+npm run smoke          # smoke-checks every experiment that supports it
+```
+
+Benchmarks write machine-readable JSON and a Markdown table into each
+experiment's `results/` directory, and print the Markdown table to stdout.
+Runtime scratch files go to `data/runtime/` (git-ignored).
+
+## Experiment index
+
+| ID | Experiment | Stack | What it measures | Status |
+|----|------------|-------|------------------|--------|
+| [001](experiments/001-node-io-baseline/) | [Node IO baseline](experiments/001-node-io-baseline/README.md) | Node `fs`/`zlib`, zero deps | `writeFile` vs streams vs `fd` writes, `copyFile`, read strategies, fsync cost, gzip/brotli/zstd file pipelines, compression ratio | ✅ runnable, first results committed |
+| [002](experiments/002-sharp-encode/) | [sharp encode pipeline](experiments/002-sharp-encode/README.md) | Node + sharp/libvips | JPEG / mozjpeg-style / WebP / AVIF / PNG / JXL encode speed & size, encode-vs-write split, direct `toFile` vs buffer-then-write vs stream pipeline, decode speed | ✅ runnable, first results committed |
+| 003 | Native codec shootout | C++ / libjpeg-turbo, mozjpeg, libpng, oxipng, libavif, libjxl | Same images, same quality target, native timing | 📋 planned |
+| 004 | Async IO & overlap | Node worker threads / io_uring / IOCP experiments | Read/decode/encode/write overlap, queue depth, chunk size sweep | 📋 planned |
+| 005 | Batch & directory workloads | Node + native helpers | Scanning, parallelism, queueing, dedup, cache, watch | 📋 planned |
+| 006 | Quality-per-byte | SSIM/PSNR/Butteraugli-style metrics | Rate–distortion across formats and effort levels | 📋 planned |
+
+The full matrix and acceptance criteria live in
+[`docs/research-plan.md`](docs/research-plan.md).
+
+## Ground rules for results
+
+1. **No benchmark without a machine-readable result file** — parameters,
+   environment, timestamps and per-run samples.
+2. **Warm vs cold cache is stated explicitly.** Most scripted runs are
+   warm-page-cache measurements; cold/durable numbers need extra care and are
+   labeled as such.
+3. **Compare at matched quality, not matched quality-factor.** A JPEG q80 and
+   WebP q80 are not the same quality.
+4. **One change at a time** when attributing a speed-up.
+5. **Synthetic data is labeled synthetic.** Real photo/corpus measurements
+   come with dataset provenance and licenses.
+
+See [`docs/benchmark-methodology.md`](docs/benchmark-methodology.md).
+
+## Initial findings (first baseline)
+
+First warm-cache, synthetic-data measurements on an i7-13700KF / NVMe /
+Windows 11 machine (2026-01-01). Full write-up:
+[`docs/findings/2026-01-01-first-baseline.md`](docs/findings/2026-01-01-first-baseline.md).
+
+- Buffered single-file IO is already ~2.2–2.6 GB/s; **fsync costs ~5.7×**
+  per 32 MiB file, so durability policy is a first-order export decision.
+- For generic byte compression, **zstd level 1 matches gzip-9 ratio at
+  ~17× throughput**; brotli quality 11 was ~31 s for 32 MiB with no ratio
+  gain over quality 5 — not a sane export default.
+- For 3.7 MP images, **encoding (~26–360 ms) dwarfs the file write
+  (~0.5–4 ms)** on NVMe; codec choice and tuning dominate single-image
+  export. AVIF q50 was ~9× smaller than JPEG q80 on the smooth synthetic
+  image (do not generalize to photos yet).
+- Streaming decode→encode→write can beat serial paths, and sharp produced
+  byte-identical `to-file` vs stream outputs.
+
+These are deliberately labeled synthetic/warm-cache numbers; real-corpus,
+cold-cache and batch measurements are on the roadmap.
+
+## Contributing
+
+Ideas, corrections, new experiments and result data from other machines are
+very welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[experiment authoring guide](experiments/README.md#adding-a-new-experiment).
+This repository follows [Conventional Commits](https://www.conventionalcommits.org/).
+
+## License
+
+[MIT](LICENSE) © lagmajin. Benchmark result data and documentation are
+provided under the same terms unless a dataset or third-party asset states
+otherwise.

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "image-io-research"
+message: "If you reference this repository or its benchmark data, please cite it as below."
+type: software
+authors:
+  - name: lagmajin
+repository-code: "https://github.com/lagmajin/image-io-research"
+url: "https://github.com/lagmajin/image-io-research"
+license: MIT
+version: 0.1.0
+date-released: 2026-01-01
+keywords:
+  - image-io
+  - performance
+  - benchmark
+  - compression
+  - encoding
+  - libvips
+  - sharp
+  - research

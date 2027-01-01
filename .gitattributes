@@ -1,0 +1,47 @@
+# Normalize text files to LF in the repository.
+* text=auto eol=lf
+
+# Explicit text types
+*.md       text eol=lf
+*.json     text eol=lf
+*.mjs      text eol=lf
+*.js       text eol=lf
+*.ts       text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+*.toml     text eol=lf
+*.py       text eol=lf
+*.rs       text eol=lf
+*.cpp      text eol=lf
+*.hpp      text eol=lf
+*.h        text eol=lf
+*.c        text eol=lf
+*.cmake    text eol=lf
+CMakeLists.txt text eol=lf
+
+# Binary image / media formats must never be line-ending converted.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.avif binary
+*.jxl  binary
+*.heic binary
+*.heif binary
+*.bmp  binary
+*.tiff binary
+*.tif  binary
+*.ico  binary
+*.ppm  binary
+*.pgm  binary
+*.rgba binary
+*.yuv  binary
+*.mp4  binary
+*.mov  binary
+*.mkv  binary
+*.zip  binary
+*.gz   binary
+*.br   binary
+*.zst  binary
+*.pdf  binary

@@ -1,0 +1,98 @@
+# ---------------------------------------------------------------------------
+# image-io-research .gitignore
+# Principle: source, docs, small result summaries are tracked.
+# Large datasets, runtime artifacts, dependencies and build output are not.
+# ---------------------------------------------------------------------------
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Rust / Cargo (future native experiments)
+target/
+**/*.rs.bk
+
+# C / C++ / CMake (future native experiments)
+build/
+out/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+compile_commands.json
+
+# Python (future experiments)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Generated datasets and runtime scratch space.
+# Everything under /data is disposable except the policy README.
+data/*
+!data/README.md
+!data/.gitkeep
+
+# Benchmark scratch / temporary output
+.tmp/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bench.tmp
+
+# Large / raw benchmark artifacts (summaries *.json/*.md next to each
+# experiment's results/ directory ARE tracked; raw captures are not).
+results/raw/
+*.raw
+*.ppm
+*.pgm
+*.rgba
+*.yuv
+*.h264
+*.heic
+*.avif.tmp
+!**/results/**/*.json
+!**/results/**/*.md
+
+# Keep generated image outputs out of git by default.
+# (Source sample images that are small and license-clean may be force-added.)
+*.generated.png
+*.generated.jpg
+*.generated.webp
+
+# Logs and profiling captures
+*.log
+*.trace
+*.cpuprofile
+*.heapprofile
+perf.data*
+*.etl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*~

@@ -1,0 +1,854 @@
+{
+  "schema": "image-io-research/bench-result/v1",
+  "experiment": "001-node-io-baseline",
+  "experimentVersion": "0.1.0",
+  "startedAt": "2027-01-01T14:08:01.871Z",
+  "finishedAt": "2027-01-01T14:09:49.006Z",
+  "environment": {
+    "runtime": "node",
+    "runtimeVersion": "v24.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26300",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i7-13700KF",
+    "coresLogical": 24,
+    "memoryBytes": 34200420352,
+    "uvThreadpoolSize": null,
+    "libraries": {
+      "node:zlib": "built-in",
+      "zstdStream": true
+    }
+  },
+  "parameters": {
+    "sizeMB": 32,
+    "sizeBytes": 33554432,
+    "iterations": 5,
+    "warmup": 1,
+    "pattern": "mixed",
+    "seed": 20260101,
+    "chunkKB": 1024,
+    "chunkBytes": 1048576
+  },
+  "scenarios": [
+    {
+      "id": "write-file",
+      "label": "fs.writeFile with whole buffer",
+      "kind": "write",
+      "notes": [
+        "buffered write; completes at page-cache handoff"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 15.25,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 14.571,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 15.467,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 13.75,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 12.868,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 14.571,
+        "minMs": 12.868,
+        "maxMs": 15.467,
+        "meanMs": 14.381,
+        "stdevMs": 1.079,
+        "p95Ms": 15.424
+      },
+      "outputBytes": 33554432,
+      "rssMB": 78.6
+    },
+    {
+      "id": "write-stream",
+      "label": "createWriteStream, chunked with back-pressure",
+      "kind": "write",
+      "notes": [
+        "drain-aware chunked writes"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 12.077,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 13.653,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 12.09,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 13.158,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 12.285,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 12.285,
+        "minMs": 12.077,
+        "maxMs": 13.653,
+        "meanMs": 12.653,
+        "stdevMs": 0.714,
+        "p95Ms": 13.554
+      },
+      "outputBytes": 33554432,
+      "rssMB": 79.3
+    },
+    {
+      "id": "write-fd",
+      "label": "open + FileHandle.write loop",
+      "kind": "write",
+      "notes": [
+        "one awaited write per chunk"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 12.694,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 11.21,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 11.615,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 12.333,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 12.474,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 12.333,
+        "minMs": 11.21,
+        "maxMs": 12.694,
+        "meanMs": 12.065,
+        "stdevMs": 0.626,
+        "p95Ms": 12.65
+      },
+      "outputBytes": 33554432,
+      "rssMB": 79.6
+    },
+    {
+      "id": "write-file-fsync",
+      "label": "writeFile + fsync (durable)",
+      "kind": "write-durable",
+      "notes": [
+        "includes fsync/FlushFileBuffers; durable on power loss"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 82.522,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 82.462,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 81.726,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 86.187,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 115.671,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 82.522,
+        "minMs": 81.726,
+        "maxMs": 115.671,
+        "meanMs": 89.714,
+        "stdevMs": 14.614,
+        "p95Ms": 109.774
+      },
+      "outputBytes": 33554432,
+      "rssMB": 79.7
+    },
+    {
+      "id": "copy-file",
+      "label": "fs.copyFile (OS-assisted copy)",
+      "kind": "copy",
+      "notes": [
+        "implementation/kernel dependent; no userspace transform"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 7.85,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 8.143,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 7.652,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 7.57,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        },
+        {
+          "ms": 7.739,
+          "bytes": 33554432,
+          "outBytes": 33554432
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 7.739,
+        "minMs": 7.57,
+        "maxMs": 8.143,
+        "meanMs": 7.791,
+        "stdevMs": 0.223,
+        "p95Ms": 8.084
+      },
+      "outputBytes": 33554432,
+      "rssMB": 79.9
+    },
+    {
+      "id": "read-file",
+      "label": "readFile whole file",
+      "kind": "read",
+      "notes": [
+        "warm page cache"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 13.369,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 13.112,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 13.892,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 15.49,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 14.168,
+          "bytes": 33554432,
+          "outBytes": null
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 13.892,
+        "minMs": 13.112,
+        "maxMs": 15.49,
+        "meanMs": 14.006,
+        "stdevMs": 0.928,
+        "p95Ms": 15.226
+      },
+      "outputBytes": null,
+      "rssMB": 144.4
+    },
+    {
+      "id": "read-stream",
+      "label": "createReadStream chunked consumption",
+      "kind": "read",
+      "notes": [
+        "for-await loop; warm page cache"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 15.564,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 16.669,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 12.644,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 13.831,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 13.409,
+          "bytes": 33554432,
+          "outBytes": null
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 13.831,
+        "minMs": 12.644,
+        "maxMs": 16.669,
+        "meanMs": 14.423,
+        "stdevMs": 1.65,
+        "p95Ms": 16.448
+      },
+      "outputBytes": null,
+      "rssMB": 133.7
+    },
+    {
+      "id": "read-file-sha256",
+      "label": "readFile + SHA-256 verification",
+      "kind": "read-verify",
+      "notes": [
+        "read plus full-content hash"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 26.383,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 27.548,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 28.854,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 29.742,
+          "bytes": 33554432,
+          "outBytes": null
+        },
+        {
+          "ms": 28.934,
+          "bytes": 33554432,
+          "outBytes": null
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 28.854,
+        "minMs": 26.383,
+        "maxMs": 29.742,
+        "meanMs": 28.292,
+        "stdevMs": 1.326,
+        "p95Ms": 29.58
+      },
+      "outputBytes": null,
+      "rssMB": 144.7
+    },
+    {
+      "id": "gzip-level-1",
+      "label": "gzip file pipeline, level 1",
+      "kind": "compress-gzip",
+      "notes": [
+        "read → gzip → write pipeline"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 297.303,
+          "bytes": 33554432,
+          "outBytes": 15525378
+        },
+        {
+          "ms": 288.579,
+          "bytes": 33554432,
+          "outBytes": 15525378
+        },
+        {
+          "ms": 259.709,
+          "bytes": 33554432,
+          "outBytes": 15525378
+        },
+        {
+          "ms": 271.68,
+          "bytes": 33554432,
+          "outBytes": 15525378
+        },
+        {
+          "ms": 282.529,
+          "bytes": 33554432,
+          "outBytes": 15525378
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 282.529,
+        "minMs": 259.709,
+        "maxMs": 297.303,
+        "meanMs": 279.96,
+        "stdevMs": 14.666,
+        "p95Ms": 295.558
+      },
+      "outputBytes": 15525378,
+      "rssMB": 137.3
+    },
+    {
+      "id": "gzip-level-6",
+      "label": "gzip file pipeline, level 6",
+      "kind": "compress-gzip",
+      "notes": [
+        "read → gzip → write pipeline"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 313.567,
+          "bytes": 33554432,
+          "outBytes": 15091402
+        },
+        {
+          "ms": 412.295,
+          "bytes": 33554432,
+          "outBytes": 15091402
+        },
+        {
+          "ms": 352.095,
+          "bytes": 33554432,
+          "outBytes": 15091402
+        },
+        {
+          "ms": 329.818,
+          "bytes": 33554432,
+          "outBytes": 15091402
+        },
+        {
+          "ms": 344.642,
+          "bytes": 33554432,
+          "outBytes": 15091402
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 344.642,
+        "minMs": 313.567,
+        "maxMs": 412.295,
+        "meanMs": 350.483,
+        "stdevMs": 37.574,
+        "p95Ms": 400.255
+      },
+      "outputBytes": 15091402,
+      "rssMB": 118.5
+    },
+    {
+      "id": "gzip-level-9",
+      "label": "gzip file pipeline, level 9",
+      "kind": "compress-gzip",
+      "notes": [
+        "read → gzip → write pipeline"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 651.197,
+          "bytes": 33554432,
+          "outBytes": 15091402
+        },
+        {
+          "ms": 685.053,
+          "bytes": 33554432,
+          "outBytes": 15091402
+        },
+        {
+          "ms": 667.412,
+          "bytes": 33554432,
+          "outBytes": 15091402
+        },
+        {
+          "ms": 690.797,
+          "bytes": 33554432,
+          "outBytes": 15091402
+        },
+        {
+          "ms": 664.532,
+          "bytes": 33554432,
+          "outBytes": 15091402
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 667.412,
+        "minMs": 651.197,
+        "maxMs": 690.797,
+        "meanMs": 671.798,
+        "stdevMs": 16.071,
+        "p95Ms": 689.648
+      },
+      "outputBytes": 15091402,
+      "rssMB": 100.9
+    },
+    {
+      "id": "brotli-q1",
+      "label": "brotli file pipeline, quality 1",
+      "kind": "compress-brotli",
+      "notes": [
+        "read → brotli → write pipeline"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 66.261,
+          "bytes": 33554432,
+          "outBytes": 14933484
+        },
+        {
+          "ms": 64.739,
+          "bytes": 33554432,
+          "outBytes": 14933484
+        },
+        {
+          "ms": 65.854,
+          "bytes": 33554432,
+          "outBytes": 14933484
+        },
+        {
+          "ms": 64.875,
+          "bytes": 33554432,
+          "outBytes": 14933484
+        },
+        {
+          "ms": 64.624,
+          "bytes": 33554432,
+          "outBytes": 14933484
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 64.875,
+        "minMs": 64.624,
+        "maxMs": 66.261,
+        "meanMs": 65.271,
+        "stdevMs": 0.738,
+        "p95Ms": 66.18
+      },
+      "outputBytes": 14933484,
+      "rssMB": 107
+    },
+    {
+      "id": "brotli-q5",
+      "label": "brotli file pipeline, quality 5",
+      "kind": "compress-brotli",
+      "notes": [
+        "read → brotli → write pipeline"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 214.014,
+          "bytes": 33554432,
+          "outBytes": 14833822
+        },
+        {
+          "ms": 214.423,
+          "bytes": 33554432,
+          "outBytes": 14833822
+        },
+        {
+          "ms": 220.074,
+          "bytes": 33554432,
+          "outBytes": 14833822
+        },
+        {
+          "ms": 206.285,
+          "bytes": 33554432,
+          "outBytes": 14833822
+        },
+        {
+          "ms": 212.047,
+          "bytes": 33554432,
+          "outBytes": 14833822
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 214.014,
+        "minMs": 206.285,
+        "maxMs": 220.074,
+        "meanMs": 213.369,
+        "stdevMs": 4.96,
+        "p95Ms": 218.944
+      },
+      "outputBytes": 14833822,
+      "rssMB": 90.8
+    },
+    {
+      "id": "brotli-q11",
+      "label": "brotli file pipeline, quality 11",
+      "kind": "compress-brotli",
+      "notes": [
+        "max quality; very slow encoder",
+        "measured iterations reduced to 2"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 2,
+      "runs": [
+        {
+          "ms": 29191.594,
+          "bytes": 33554432,
+          "outBytes": 14929228
+        },
+        {
+          "ms": 33579.188,
+          "bytes": 33554432,
+          "outBytes": 14929228
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 31385.391,
+        "minMs": 29191.594,
+        "maxMs": 33579.188,
+        "meanMs": 31385.391,
+        "stdevMs": 3102.497,
+        "p95Ms": 33359.808
+      },
+      "outputBytes": 14929228,
+      "rssMB": 93.8
+    },
+    {
+      "id": "zstd-level-1",
+      "label": "zstd file pipeline, level 1",
+      "kind": "compress-zstd",
+      "notes": [
+        "read → zstd → write pipeline"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 38.237,
+          "bytes": 33554432,
+          "outBytes": 14932414
+        },
+        {
+          "ms": 36.967,
+          "bytes": 33554432,
+          "outBytes": 14932414
+        },
+        {
+          "ms": 43.849,
+          "bytes": 33554432,
+          "outBytes": 14932414
+        },
+        {
+          "ms": 41.223,
+          "bytes": 33554432,
+          "outBytes": 14932414
+        },
+        {
+          "ms": 37.273,
+          "bytes": 33554432,
+          "outBytes": 14932414
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 38.237,
+        "minMs": 36.967,
+        "maxMs": 43.849,
+        "meanMs": 39.51,
+        "stdevMs": 2.952,
+        "p95Ms": 43.324
+      },
+      "outputBytes": 14932414,
+      "rssMB": 107.2
+    },
+    {
+      "id": "zstd-level-3",
+      "label": "zstd file pipeline, level 3",
+      "kind": "compress-zstd",
+      "notes": [
+        "read → zstd → write pipeline"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 54.988,
+          "bytes": 33554432,
+          "outBytes": 14932352
+        },
+        {
+          "ms": 62.882,
+          "bytes": 33554432,
+          "outBytes": 14932352
+        },
+        {
+          "ms": 58.775,
+          "bytes": 33554432,
+          "outBytes": 14932352
+        },
+        {
+          "ms": 59.916,
+          "bytes": 33554432,
+          "outBytes": 14932352
+        },
+        {
+          "ms": 49.853,
+          "bytes": 33554432,
+          "outBytes": 14932352
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 58.775,
+        "minMs": 49.853,
+        "maxMs": 62.882,
+        "meanMs": 57.283,
+        "stdevMs": 5.024,
+        "p95Ms": 62.289
+      },
+      "outputBytes": 14932352,
+      "rssMB": 123.4
+    },
+    {
+      "id": "zstd-level-9",
+      "label": "zstd file pipeline, level 9",
+      "kind": "compress-zstd",
+      "notes": [
+        "read → zstd → write pipeline"
+      ],
+      "inputBytes": 33554432,
+      "requestedIterations": 5,
+      "iterations": 5,
+      "runs": [
+        {
+          "ms": 65.598,
+          "bytes": 33554432,
+          "outBytes": 14864402
+        },
+        {
+          "ms": 64.217,
+          "bytes": 33554432,
+          "outBytes": 14864402
+        },
+        {
+          "ms": 70.351,
+          "bytes": 33554432,
+          "outBytes": 14864402
+        },
+        {
+          "ms": 69.158,
+          "bytes": 33554432,
+          "outBytes": 14864402
+        },
+        {
+          "ms": 65.304,
+          "bytes": 33554432,
+          "outBytes": 14864402
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 65.598,
+        "minMs": 64.217,
+        "maxMs": 70.351,
+        "meanMs": 66.926,
+        "stdevMs": 2.667,
+        "p95Ms": 70.112
+      },
+      "outputBytes": 14864402,
+      "rssMB": 204
+    }
+  ],
+  "skipped": []
+}

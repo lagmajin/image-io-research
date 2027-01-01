@@ -1,0 +1,15 @@
+{
+  "name": "exp-001-node-io-baseline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Experiment 001: zero-dependency Node.js file IO and gzip/brotli/zstd compression baseline.",
+  "scripts": {
+    "bench": "node src/bench.mjs",
+    "smoke": "node src/bench.mjs --smoke"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "license": "MIT"
+}

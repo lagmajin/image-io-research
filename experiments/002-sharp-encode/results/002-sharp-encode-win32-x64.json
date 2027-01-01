@@ -1,0 +1,793 @@
+{
+  "schema": "image-io-research/bench-result/v1",
+  "experiment": "002-sharp-encode",
+  "experimentVersion": "0.1.0",
+  "startedAt": "2027-01-01T14:13:38.123Z",
+  "finishedAt": "2027-01-01T14:13:56.301Z",
+  "environment": {
+    "runtime": "node",
+    "runtimeVersion": "v24.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26300",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i7-13700KF",
+    "coresLogical": 24,
+    "memoryBytes": 34200420352,
+    "libraries": {
+      "sharp": "0.35.6",
+      "vips": "8.18.8",
+      "versions": {
+        "aom": "3.15.3",
+        "archive": "3.8.11",
+        "cairo": "1.18.6",
+        "cgif": "0.5.4",
+        "exif": "0.6.26",
+        "expat": "2.11.0",
+        "ffi": "3.8.2",
+        "fontconfig": "2.18.4",
+        "freetype": "2.15.0",
+        "fribidi": "1.0.18",
+        "glib": "2.91.0",
+        "harfbuzz": "15.2.0",
+        "heif": "1.23.7",
+        "highway": "1.4.0",
+        "imagequant": "2.4.1",
+        "lcms": "2.20",
+        "mozjpeg": "0826579",
+        "pango": "1.58.2",
+        "pixman": "0.46.4",
+        "png": "1.6.59",
+        "proxy-libintl": "0.5",
+        "rsvg": "2.63.4",
+        "tiff": "4.7.2",
+        "uhdr": "2.0.2",
+        "vips": "8.18.8",
+        "webp": "1.6.0",
+        "xml2": "2.15.4",
+        "zlib-ng": "2.3.3",
+        "sharp": "0.35.6"
+      },
+      "concurrency": 24,
+      "supportedOutputFormats": [
+        "dz",
+        "gif",
+        "heif",
+        "jpeg",
+        "png",
+        "raw",
+        "tiff",
+        "vips",
+        "webp"
+      ]
+    }
+  },
+  "parameters": {
+    "width": 2560,
+    "height": 1440,
+    "pixels": 3686400,
+    "megapixels": 3.6864,
+    "iterations": 3,
+    "warmup": 1,
+    "avifEffort": 4
+  },
+  "source": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 1144210,
+    "jpegQuality": 92
+  },
+  "scenarios": [
+    {
+      "id": "decode-jpeg-to-raw",
+      "label": "decode source JPEG → raw pixels",
+      "kind": "decode",
+      "notes": [
+        "JPEG decoded to raw scanlines (3 channels)"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 34.293,
+          "outBytes": 11059200
+        },
+        {
+          "ms": 32.917,
+          "outBytes": 11059200
+        },
+        {
+          "ms": 32.737,
+          "outBytes": 11059200
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 32.917,
+        "minMs": 32.737,
+        "maxMs": 34.293,
+        "meanMs": 33.316,
+        "stdevMs": 0.851,
+        "p95Ms": 34.155
+      },
+      "stageStats": null,
+      "outputBytes": 11059200,
+      "rssMB": 108.6
+    },
+    {
+      "id": "encode-buffer:jpeg-q80",
+      "label": "raw RGBA → jpeg-q80 buffer",
+      "kind": "encode-buffer",
+      "notes": [
+        "codec + memory output; no file IO"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 29.512,
+          "outBytes": 514603
+        },
+        {
+          "ms": 24.379,
+          "outBytes": 514603
+        },
+        {
+          "ms": 28.51,
+          "outBytes": 514603
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 28.51,
+        "minMs": 24.379,
+        "maxMs": 29.512,
+        "meanMs": 27.467,
+        "stdevMs": 2.721,
+        "p95Ms": 29.412
+      },
+      "stageStats": null,
+      "outputBytes": 514603,
+      "rssMB": 111.4
+    },
+    {
+      "id": "encode-write:jpeg-q80",
+      "label": "raw RGBA → jpeg-q80 buffer → write file",
+      "kind": "encode-write",
+      "notes": [
+        "stage timings separate encode and write"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 24.064,
+          "outBytes": 514603,
+          "encodeMs": 23.398,
+          "writeMs": 0.651
+        },
+        {
+          "ms": 26.572,
+          "outBytes": 514603,
+          "encodeMs": 25.784,
+          "writeMs": 0.778
+        },
+        {
+          "ms": 27.766,
+          "outBytes": 514603,
+          "encodeMs": 26.962,
+          "writeMs": 0.79
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 26.572,
+        "minMs": 24.064,
+        "maxMs": 27.766,
+        "meanMs": 26.134,
+        "stdevMs": 1.889,
+        "p95Ms": 27.647
+      },
+      "stageStats": {
+        "encodeMs": 25.784,
+        "writeMs": 0.778
+      },
+      "outputBytes": 514603,
+      "rssMB": 69.1
+    },
+    {
+      "id": "to-file:jpeg-q80",
+      "label": "source JPEG → jpeg-q80 file via sharp",
+      "kind": "to-file",
+      "notes": [
+        "decode + encode + write inside sharp/libvips"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 43.836,
+          "outBytes": 460015
+        },
+        {
+          "ms": 44.89,
+          "outBytes": 460015
+        },
+        {
+          "ms": 44.282,
+          "outBytes": 460015
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 44.282,
+        "minMs": 43.836,
+        "maxMs": 44.89,
+        "meanMs": 44.336,
+        "stdevMs": 0.529,
+        "p95Ms": 44.829
+      },
+      "stageStats": null,
+      "outputBytes": 460015,
+      "rssMB": 68.8
+    },
+    {
+      "id": "encode-buffer:jpeg-q85-moz",
+      "label": "raw RGBA → jpeg-q85-moz buffer",
+      "kind": "encode-buffer",
+      "notes": [
+        "codec + memory output; no file IO"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 364.175,
+          "outBytes": 447347
+        },
+        {
+          "ms": 377.714,
+          "outBytes": 447347
+        },
+        {
+          "ms": 382.611,
+          "outBytes": 447347
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 377.714,
+        "minMs": 364.175,
+        "maxMs": 382.611,
+        "meanMs": 374.833,
+        "stdevMs": 9.55,
+        "p95Ms": 382.121
+      },
+      "stageStats": null,
+      "outputBytes": 447347,
+      "rssMB": 71.5
+    },
+    {
+      "id": "encode-write:jpeg-q85-moz",
+      "label": "raw RGBA → jpeg-q85-moz buffer → write file",
+      "kind": "encode-write",
+      "notes": [
+        "stage timings separate encode and write"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 356.929,
+          "outBytes": 447347,
+          "encodeMs": 356.324,
+          "writeMs": 0.592
+        },
+        {
+          "ms": 340.277,
+          "outBytes": 447347,
+          "encodeMs": 339.634,
+          "writeMs": 0.633
+        },
+        {
+          "ms": 403.779,
+          "outBytes": 447347,
+          "encodeMs": 403.204,
+          "writeMs": 0.564
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 356.929,
+        "minMs": 340.277,
+        "maxMs": 403.779,
+        "meanMs": 366.995,
+        "stdevMs": 32.926,
+        "p95Ms": 399.094
+      },
+      "stageStats": {
+        "encodeMs": 356.324,
+        "writeMs": 0.592
+      },
+      "outputBytes": 447347,
+      "rssMB": 73.3
+    },
+    {
+      "id": "to-file:jpeg-q85-moz",
+      "label": "source JPEG → jpeg-q85-moz file via sharp",
+      "kind": "to-file",
+      "notes": [
+        "decode + encode + write inside sharp/libvips"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 424.163,
+          "outBytes": 452495
+        },
+        {
+          "ms": 385.479,
+          "outBytes": 452495
+        },
+        {
+          "ms": 420.375,
+          "outBytes": 452495
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 420.375,
+        "minMs": 385.479,
+        "maxMs": 424.163,
+        "meanMs": 410.006,
+        "stdevMs": 21.325,
+        "p95Ms": 423.784
+      },
+      "stageStats": null,
+      "outputBytes": 452495,
+      "rssMB": 73.8
+    },
+    {
+      "id": "encode-buffer:webp-q80",
+      "label": "raw RGBA → webp-q80 buffer",
+      "kind": "encode-buffer",
+      "notes": [
+        "codec + memory output; no file IO"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 305.139,
+          "outBytes": 584138
+        },
+        {
+          "ms": 348.126,
+          "outBytes": 584138
+        },
+        {
+          "ms": 343.677,
+          "outBytes": 584138
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 343.677,
+        "minMs": 305.139,
+        "maxMs": 348.126,
+        "meanMs": 332.314,
+        "stdevMs": 23.639,
+        "p95Ms": 347.681
+      },
+      "stageStats": null,
+      "outputBytes": 584138,
+      "rssMB": 77
+    },
+    {
+      "id": "encode-write:webp-q80",
+      "label": "raw RGBA → webp-q80 buffer → write file",
+      "kind": "encode-write",
+      "notes": [
+        "stage timings separate encode and write"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 346.233,
+          "outBytes": 584138,
+          "encodeMs": 345.269,
+          "writeMs": 0.946
+        },
+        {
+          "ms": 331.383,
+          "outBytes": 584138,
+          "encodeMs": 330.615,
+          "writeMs": 0.757
+        },
+        {
+          "ms": 338.202,
+          "outBytes": 584138,
+          "encodeMs": 337.496,
+          "writeMs": 0.702
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 338.202,
+        "minMs": 331.383,
+        "maxMs": 346.233,
+        "meanMs": 338.606,
+        "stdevMs": 7.433,
+        "p95Ms": 345.43
+      },
+      "stageStats": {
+        "encodeMs": 337.496,
+        "writeMs": 0.757
+      },
+      "outputBytes": 584138,
+      "rssMB": 84.1
+    },
+    {
+      "id": "to-file:webp-q80",
+      "label": "source JPEG → webp-q80 file via sharp",
+      "kind": "to-file",
+      "notes": [
+        "decode + encode + write inside sharp/libvips"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 369.625,
+          "outBytes": 642454
+        },
+        {
+          "ms": 381.1,
+          "outBytes": 642454
+        },
+        {
+          "ms": 406.45,
+          "outBytes": 642454
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 381.1,
+        "minMs": 369.625,
+        "maxMs": 406.45,
+        "meanMs": 385.725,
+        "stdevMs": 18.843,
+        "p95Ms": 403.915
+      },
+      "stageStats": null,
+      "outputBytes": 642454,
+      "rssMB": 64.6
+    },
+    {
+      "id": "encode-buffer:avif-q50-e4",
+      "label": "raw RGBA → avif-q50-e4 buffer",
+      "kind": "encode-buffer",
+      "notes": [
+        "codec + memory output; no file IO"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 331.957,
+          "outBytes": 56728
+        },
+        {
+          "ms": 346.159,
+          "outBytes": 56728
+        },
+        {
+          "ms": 353.654,
+          "outBytes": 56728
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 346.159,
+        "minMs": 331.957,
+        "maxMs": 353.654,
+        "meanMs": 343.923,
+        "stdevMs": 11.02,
+        "p95Ms": 352.905
+      },
+      "stageStats": null,
+      "outputBytes": 56728,
+      "rssMB": 68.1
+    },
+    {
+      "id": "encode-write:avif-q50-e4",
+      "label": "raw RGBA → avif-q50-e4 buffer → write file",
+      "kind": "encode-write",
+      "notes": [
+        "stage timings separate encode and write"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 345.414,
+          "outBytes": 56728,
+          "encodeMs": 344.938,
+          "writeMs": 0.473
+        },
+        {
+          "ms": 339.918,
+          "outBytes": 56728,
+          "encodeMs": 339.345,
+          "writeMs": 0.57
+        },
+        {
+          "ms": 343.213,
+          "outBytes": 56728,
+          "encodeMs": 342.702,
+          "writeMs": 0.507
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 343.213,
+        "minMs": 339.918,
+        "maxMs": 345.414,
+        "meanMs": 342.848,
+        "stdevMs": 2.766,
+        "p95Ms": 345.194
+      },
+      "stageStats": {
+        "encodeMs": 342.702,
+        "writeMs": 0.507
+      },
+      "outputBytes": 56728,
+      "rssMB": 69
+    },
+    {
+      "id": "to-file:avif-q50-e4",
+      "label": "source JPEG → avif-q50-e4 file via sharp",
+      "kind": "to-file",
+      "notes": [
+        "decode + encode + write inside sharp/libvips"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 499.272,
+          "outBytes": 58737
+        },
+        {
+          "ms": 436.667,
+          "outBytes": 58737
+        },
+        {
+          "ms": 451.952,
+          "outBytes": 58737
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 451.952,
+        "minMs": 436.667,
+        "maxMs": 499.272,
+        "meanMs": 462.63,
+        "stdevMs": 32.64,
+        "p95Ms": 494.54
+      },
+      "stageStats": null,
+      "outputBytes": 58737,
+      "rssMB": 69.5
+    },
+    {
+      "id": "encode-buffer:png-l6",
+      "label": "raw RGBA → png-l6 buffer",
+      "kind": "encode-buffer",
+      "notes": [
+        "codec + memory output; no file IO"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 200.416,
+          "outBytes": 9780927
+        },
+        {
+          "ms": 204.68,
+          "outBytes": 9780927
+        },
+        {
+          "ms": 191.061,
+          "outBytes": 9780927
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 200.416,
+        "minMs": 191.061,
+        "maxMs": 204.68,
+        "meanMs": 198.719,
+        "stdevMs": 6.966,
+        "p95Ms": 204.254
+      },
+      "stageStats": null,
+      "outputBytes": 9780927,
+      "rssMB": 116
+    },
+    {
+      "id": "encode-write:png-l6",
+      "label": "raw RGBA → png-l6 buffer → write file",
+      "kind": "encode-write",
+      "notes": [
+        "stage timings separate encode and write"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 207.571,
+          "outBytes": 9780927,
+          "encodeMs": 203.717,
+          "writeMs": 3.85
+        },
+        {
+          "ms": 173.083,
+          "outBytes": 9780927,
+          "encodeMs": 164.951,
+          "writeMs": 8.129
+        },
+        {
+          "ms": 208.146,
+          "outBytes": 9780927,
+          "encodeMs": 204.388,
+          "writeMs": 3.754
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 207.571,
+        "minMs": 173.083,
+        "maxMs": 208.146,
+        "meanMs": 196.267,
+        "stdevMs": 20.08,
+        "p95Ms": 208.088
+      },
+      "stageStats": {
+        "encodeMs": 203.717,
+        "writeMs": 3.85
+      },
+      "outputBytes": 9780927,
+      "rssMB": 97.8
+    },
+    {
+      "id": "to-file:png-l6",
+      "label": "source JPEG → png-l6 file via sharp",
+      "kind": "to-file",
+      "notes": [
+        "decode + encode + write inside sharp/libvips"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 226.902,
+          "outBytes": 9681975
+        },
+        {
+          "ms": 221.367,
+          "outBytes": 9681975
+        },
+        {
+          "ms": 211.446,
+          "outBytes": 9681975
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 221.367,
+        "minMs": 211.446,
+        "maxMs": 226.902,
+        "meanMs": 219.905,
+        "stdevMs": 7.831,
+        "p95Ms": 226.348
+      },
+      "stageStats": null,
+      "outputBytes": 9681975,
+      "rssMB": 105.6
+    },
+    {
+      "id": "stream:jpeg-q80",
+      "label": "read stream → sharp jpeg-q80 → write stream",
+      "kind": "stream",
+      "notes": [
+        "back-pressured streaming pipeline"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 34.061,
+          "outBytes": 460015
+        },
+        {
+          "ms": 33.363,
+          "outBytes": 460015
+        },
+        {
+          "ms": 31.712,
+          "outBytes": 460015
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 33.363,
+        "minMs": 31.712,
+        "maxMs": 34.061,
+        "meanMs": 33.045,
+        "stdevMs": 1.206,
+        "p95Ms": 33.991
+      },
+      "stageStats": null,
+      "outputBytes": 460015,
+      "rssMB": 80.8
+    },
+    {
+      "id": "stream:webp-q80",
+      "label": "read stream → sharp webp-q80 → write stream",
+      "kind": "stream",
+      "notes": [
+        "back-pressured streaming pipeline"
+      ],
+      "inputPixels": 3686400,
+      "requestedIterations": 3,
+      "iterations": 3,
+      "runs": [
+        {
+          "ms": 369.499,
+          "outBytes": 642454
+        },
+        {
+          "ms": 346.658,
+          "outBytes": 642454
+        },
+        {
+          "ms": 357.684,
+          "outBytes": 642454
+        }
+      ],
+      "stats": {
+        "samples": 3,
+        "medianMs": 357.684,
+        "minMs": 346.658,
+        "maxMs": 369.499,
+        "meanMs": 357.947,
+        "stdevMs": 11.423,
+        "p95Ms": 368.318
+      },
+      "stageStats": null,
+      "outputBytes": 642454,
+      "rssMB": 110.2
+    }
+  ],
+  "skipped": []
+}
