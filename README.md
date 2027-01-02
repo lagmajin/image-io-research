@@ -237,6 +237,27 @@ cold-cache and batch measurements are on the roadmap.
 - Details: [003](experiments/003-native-codec/) · [004](experiments/004-native-io/)
   · [`docs/findings/2027-01-02-native-d-codec-io.md`](docs/findings/2027-01-02-native-d-codec-io.md).
 
+### Fifth round: pinned codec threads at 4 images in flight (AVIF, 007 v2)
+
+- **Do not pin AVIF codec threads low.** At 4 images in flight, 6 threads per
+  image took 2384 ms (22 % slower than 24 threads at 1948 ms).
+- **12 and 24 threads are within 1.3 %** (1974 vs 1948 ms). The library
+  default (24) is the simplest setting and is within noise of the best value.
+- See [`docs/findings/2027-01-02-batch-thread-grid.md`](docs/findings/2027-01-02-batch-thread-grid.md).
+
+### Eighth round: stage overlap with encode=4 (AVIF and JPEG, 007 v2)
+
+- A 4-stage pipeline (read → decode → encode → write, bounded queue of 4)
+  with **4 encode workers** on Kodak:
+  - AVIF q55 e4: 1707 vs 1746 ms for the current 4-images-in-flight setup.
+    This is **within noise**; per-image p95 820 vs 396 ms, RSS 238 vs 139 MiB.
+  - JPEG q75: **138 vs 86 ms, 62 % slower**. Decode is the slow JPEG stage
+    (5.5 ms per image), and the pipeline has only one decode worker.
+- With `encode=1` (one encoder) AVIF was 58 % slower (2652 vs 1676 ms). The
+  loss came from the single encode worker, not from the stages.
+- Rule: keep the current 4-images-in-flight setup for AVIF and JPEG. See
+  [`docs/findings/2027-01-02-stage-overlap.md`](docs/findings/2027-01-02-stage-overlap.md).
+
 ## Contributing
 
 Ideas, corrections, new experiments and result data from other machines are

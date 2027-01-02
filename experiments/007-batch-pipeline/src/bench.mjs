@@ -45,11 +45,14 @@ function median(values) {
 function parseArgs(argv) {
   const args = {
     smoke: false,
-    save: true,
+    save: 'default',
     source: null,
     images: null,
     iterations: 2,
     concurrencyLevels: [2, 4, 8],
+    threadGrid: null,
+    codecs: null,
+    fixedThreads: null,
   };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
@@ -62,7 +65,12 @@ function parseArgs(argv) {
         args.smoke = true;
         break;
       case '--no-save':
-        args.save = false;
+        args.save = 'none';
+        break;
+      case '--grid-only':
+        // v2 grid sweep: run only the imageConcurrency x codecThreads scenarios.
+        args.gridOnly = true;
+        args.save = 'grid';
         break;
       case '--source':
         args.source = val();
@@ -79,6 +87,33 @@ function parseArgs(argv) {
           .map((x) => Number(x.trim()))
           .filter((x) => Number.isInteger(x) && x > 0);
         break;
+      case '--threads': {
+        const t = Number(val());
+        if (!Number.isInteger(t) || t < 0) throw new Error('bad --threads (use 0 for the library default)');
+        args.fixedThreads = t;
+        break;
+      }
+      case '--codecs':
+        args.codecs = val().split(',').map((x) => x.trim()).filter(Boolean);
+        for (const c of args.codecs) if (!SETTINGS[c]) throw new Error(`unknown codec: ${c}`);
+        break;
+      case '--grid':
+        // Joint imageConcurrency x codecThreads sweep, e.g. "1x24,2x12,4x6".
+        args.threadGrid = val()
+          .split(',')
+          .map((x) => {
+            const [c, t] = x.toLowerCase().split('x').map(Number);
+            return { imageConcurrency: c, codecThreads: t };
+          })
+          .filter((g) => {
+            if (!(Number.isInteger(g.imageConcurrency) && g.imageConcurrency > 0 && Number.isInteger(g.codecThreads) && g.codecThreads >= 0)) return false;
+            if (args.fixedThreads !== null && g.codecThreads !== args.fixedThreads) {
+              throw new Error(`--grid thread ${g.codecThreads} does not match --threads ${args.fixedThreads}`);
+            }
+            return true;
+          });
+        if (args.threadGrid.length === 0) throw new Error('bad --grid');
+        break;
       case '--help':
       case '-h':
         process.stdout.write('See experiments/007-batch-pipeline/README.md\n');
@@ -89,11 +124,12 @@ function parseArgs(argv) {
     }
   }
   if (args.smoke) {
-    args.save = false;
+    args.save = 'none';
     if (!args.source) args.source = 'synthetic';
     if (args.images === null) args.images = 4;
     args.iterations = 1;
     args.concurrencyLevels = [2, 4];
+    args.threadGrid = null;
   }
   if (!args.source) args.source = 'kodak';
   if (!['kodak', 'synthetic'].includes(args.source)) throw new Error('--source must be kodak|synthetic');
@@ -230,6 +266,24 @@ async function main() {
   }
   if (inputs.length === 0) throw new Error('no input images');
 
+  // v2: the codec thread count for this run must be set BEFORE the first
+  // sharp call. Otherwise libvips builds its worker pool at the default size
+  // (the synthetic input generation or warm-up PNG would trigger it), and a
+  // later sharp.concurrency(N) does not resize the already-created pool.
+  // `--grid-only --threads N` sets one count for the whole process and
+  // asserts that every scenario row uses it. Omit `--threads` to run the
+  // original per-scenario behaviour (default pool, never resized).
+  if (args.fixedThreads !== null) {
+    sharp.concurrency(args.fixedThreads === 0 ? DEFAULT_SHARP_CONCURRENCY : args.fixedThreads);
+    const active = sharp.concurrency();
+    if (active !== (args.fixedThreads === 0 ? DEFAULT_SHARP_CONCURRENCY : args.fixedThreads)) {
+      throw new Error(`sharp.concurrency(${args.fixedThreads}) did not take effect (active=${active})`);
+    }
+    log(`codec threads fixed for the whole process: ${active}`);
+  } else if (args.gridOnly) {
+    throw new Error('--grid-only needs --threads N so the codec pool is fixed before the first sharp call');
+  }
+
   const environment = {
     runtime: 'node',
     runtimeVersion: process.version,
@@ -254,51 +308,77 @@ async function main() {
 
   const scenarios = [];
 
-  for (const codec of SETTING_ORDER) {
+  for (const codec of args.codecs ?? SETTING_ORDER) {
     const setting = SETTINGS[codec];
-    const definitions = [
-      {
-        id: `serial-mt__${codec}`,
-        group: 'serial',
-        label: 'serial, libvips default threads',
-        concurrency: 1,
-        sharpThreads: 'default',
+    const definitions = [];
+    const BASE = [];
+    if (!args.gridOnly) {
+      BASE.push(
+        {
+          id: `serial-mt__${codec}`,
+          group: 'serial',
+          label: 'serial, libvips default threads',
+          concurrency: 1,
+          sharpThreads: 'default',
+          kind: 'main',
+        },
+        {
+          id: `serial-t1__${codec}`,
+          group: 'serial',
+          label: 'serial, sharp.concurrency(1)',
+          concurrency: 1,
+          sharpThreads: 1,
+          kind: 'main',
+        },
+        ...args.concurrencyLevels.map((c) => ({
+          id: `main-c${c}__${codec}`,
+          group: 'main-pool',
+          label: `main-thread pool, c=${c}`,
+          concurrency: c,
+          sharpThreads: 1,
+          kind: 'main',
+        })),
+        ...args.concurrencyLevels.map((c) => ({
+          id: `worker-c${c}__${codec}`,
+          group: 'worker-pool',
+          label: `worker pool, c=${c}`,
+          concurrency: c,
+          sharpThreads: 1,
+          kind: 'worker',
+        })),
+      );
+    }
+    definitions.push(...BASE);
+    // v2: joint sweep of image concurrency x libvips thread count (0 = default).
+    for (const g of args.threadGrid ?? []) {
+      definitions.push({
+        id: `grid-c${g.imageConcurrency}-t${g.codecThreads || 'mt'}__${codec}`,
+        group: 'grid',
+        label: `grid, images=${g.imageConcurrency}, codec threads=${g.codecThreads || 'default'}`,
+        // For the joint grid the label carries the codec too so rows of
+        // different codecs are unambiguous in one table.
+        gridCodec: codec,
+        concurrency: g.imageConcurrency,
+        sharpThreads: g.codecThreads || 'default',
         kind: 'main',
-      },
-      {
-        id: `serial-t1__${codec}`,
-        group: 'serial',
-        label: 'serial, sharp.concurrency(1)',
-        concurrency: 1,
-        sharpThreads: 1,
-        kind: 'main',
-      },
-      ...args.concurrencyLevels.map((c) => ({
-        id: `main-c${c}__${codec}`,
-        group: 'main-pool',
-        label: `main-thread pool, c=${c}`,
-        concurrency: c,
-        sharpThreads: 1,
-        kind: 'main',
-      })),
-      ...args.concurrencyLevels.map((c) => ({
-        id: `worker-c${c}__${codec}`,
-        group: 'worker-pool',
-        label: `worker pool, c=${c}`,
-        concurrency: c,
-        sharpThreads: 1,
-        kind: 'worker',
-      })),
-    ];
+      });
+    }
 
     for (const definition of definitions) {
+      // v2: codec selection per scenario (--codecs, default: both).
       log(`running ${definition.id} ...`);
       const outputRoot = path.join(runtimeDir, 'out', definition.id.replace(/[^a-zA-Z0-9._-]+/g, '_'));
       await fsp.mkdir(outputRoot, { recursive: true });
 
-      if (definition.kind === 'main') {
+      if (definition.kind === 'main' && args.fixedThreads === null) {
+        // Only for v1 scenarios. The grid requires --threads (set before the
+        // first sharp call), so the pool is never resized mid-run.
         sharp.concurrency(
-          definition.sharpThreads === 'default' ? DEFAULT_SHARP_CONCURRENCY : 1,
+          definition.sharpThreads === 'default'
+            ? DEFAULT_SHARP_CONCURRENCY
+            : definition.sharpThreads === 1
+              ? 1
+              : definition.sharpThreads,
         );
       }
 
@@ -321,10 +401,16 @@ async function main() {
           await pool.runBatch(warmJobs);
           await Promise.all(warmJobs.map((job) => fsp.rm(job.output, { force: true })));
         } else {
-          await applySetting(
-            sharp(warmRaw, { raw: { width: 96, height: 64, channels: 3 } }),
+          // Warm-up matches the measured rows: same input images, same
+          // concurrency, same sharp pipeline (file -> decode -> encode -> file).
+          const warmJobs = inputs.map((input, index) => ({
+            id: `warm-main-${index}`,
+            input: input.path,
+            output: path.join(warmDir, `${definition.id}-warm-${index}.${extensionFor(setting)}`),
             setting,
-          ).toBuffer();
+          }));
+          await runMainPool(warmJobs, definition.concurrency);
+          await Promise.all(warmJobs.map((job) => fsp.rm(job.output, { force: true })));
         }
 
         for (let iteration = 0; iteration < args.iterations; iteration++) {
@@ -406,17 +492,29 @@ async function main() {
       iterations: args.iterations,
       concurrencyLevels: args.concurrencyLevels,
       codecs: SETTING_ORDER,
+      threadGrid: args.threadGrid,
+      fixedThreads: args.fixedThreads,
     },
-    codecs: SETTING_ORDER,
+    codecs: args.codecs ?? SETTING_ORDER,
     scenarios,
   };
 
   const markdown = buildMarkdown(result);
-  if (args.save) {
-    const base = `${EXPERIMENT}-${process.platform}-${process.arch}`;
+  if (args.save !== 'none') {
+    const base = args.save === 'grid'
+      ? `${EXPERIMENT}-grid-threads-${process.platform}-${process.arch}`
+      : `${EXPERIMENT}-${process.platform}-${process.arch}`;
     await fsp.writeFile(path.join(resultsDir, `${base}.json`), JSON.stringify(result, null, 2));
     await fsp.writeFile(path.join(resultsDir, `${base}.md`), markdown);
     log(`saved results/${base}.json and .md`);
+    if (args.save === 'grid') {
+      // The grid JSON is only trustable if every row really used one thread count.
+      const threadsUsed = new Set(scenarios.map((s) => s.params?.sharpThreads));
+      if (threadsUsed.size !== 1) {
+        throw new Error(`grid rows used different thread counts: ${[...threadsUsed].join(', ')}`);
+      }
+      log(`grid rows all used sharp threads = ${[...threadsUsed][0]} (process value ${sharp.concurrency()})`);
+    }
   }
   process.stdout.write(`${markdown}\n`);
 }

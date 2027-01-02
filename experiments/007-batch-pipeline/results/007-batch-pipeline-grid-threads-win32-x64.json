@@ -1,0 +1,294 @@
+{
+  "schema": "image-io-research/bench-result/v1",
+  "experiment": "007-batch-pipeline",
+  "experimentVersion": "0.1.0",
+  "startedAt": "2027-01-02T07:35:52.206Z",
+  "finishedAt": "2027-01-02T07:35:51.998Z",
+  "environment": {
+    "runtime": "node",
+    "runtimeVersion": "v24.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26300",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i7-13700KF",
+    "coresLogical": 24,
+    "memoryBytes": 34200420352,
+    "sharpVersion": "0.35.6",
+    "vipsVersion": "8.18.8",
+    "defaultSharpConcurrency": 24
+  },
+  "parameters": {
+    "source": "kodak",
+    "images": 24,
+    "iterations": 5,
+    "concurrencyLevels": [
+      4
+    ],
+    "codecs": [
+      "avif-q55-e4"
+    ],
+    "threadGrid": [
+      {
+        "imageConcurrency": 4,
+        "codecThreads": 0
+      },
+      {
+        "imageConcurrency": 4,
+        "codecThreads": 6
+      },
+      {
+        "imageConcurrency": 4,
+        "codecThreads": 12
+      },
+      {
+        "imageConcurrency": 4,
+        "codecThreads": 24
+      }
+    ],
+    "fixedThreads": [
+      0,
+      6,
+      12,
+      24
+    ]
+  },
+  "codecs": [
+    "avif-q55-e4"
+  ],
+  "scenarios": [
+    {
+      "id": "grid-c4-tmt__avif-q55-e4",
+      "label": "grid, images=4, codec threads=default",
+      "group": "grid",
+      "runs": [
+        {
+          "ms": 1926.061
+        },
+        {
+          "ms": 1956.415
+        },
+        {
+          "ms": 2158.25
+        },
+        {
+          "ms": 2101.358
+        },
+        {
+          "ms": 2197.723
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 2101.358,
+        "minMs": 1926.061,
+        "maxMs": 2197.723,
+        "meanMs": 2067.961,
+        "stdevMs": 121.124,
+        "p95Ms": 2189.828
+      },
+      "latencyStats": {
+        "samples": 120,
+        "medianMs": 321.292,
+        "minMs": 165.893,
+        "maxMs": 676.152,
+        "meanMs": 332.895,
+        "stdevMs": 89.03,
+        "p95Ms": 513.695
+      },
+      "outputBytes": 893809,
+      "rssMB": 136.5,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "grid",
+        "imageConcurrency": 4,
+        "sharpThreads": "default",
+        "images": 24,
+        "iterations": 5
+      }
+    },
+    {
+      "id": "grid-c4-t6__avif-q55-e4",
+      "label": "grid, images=4, codec threads=6",
+      "group": "grid",
+      "runs": [
+        {
+          "ms": 2383.83
+        },
+        {
+          "ms": 2371.182
+        },
+        {
+          "ms": 2407.135
+        },
+        {
+          "ms": 2367.357
+        },
+        {
+          "ms": 2404.634
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 2383.83,
+        "minMs": 2367.357,
+        "maxMs": 2407.135,
+        "meanMs": 2386.828,
+        "stdevMs": 18.455,
+        "p95Ms": 2406.635
+      },
+      "latencyStats": {
+        "samples": 120,
+        "medianMs": 381.917,
+        "minMs": 271.128,
+        "maxMs": 540.462,
+        "meanMs": 382.676,
+        "stdevMs": 52.972,
+        "p95Ms": 468.245
+      },
+      "outputBytes": 882073,
+      "rssMB": 172.3,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "grid",
+        "imageConcurrency": 4,
+        "sharpThreads": 6,
+        "images": 24,
+        "iterations": 5
+      }
+    },
+    {
+      "id": "grid-c4-t12__avif-q55-e4",
+      "label": "grid, images=4, codec threads=12",
+      "group": "grid",
+      "runs": [
+        {
+          "ms": 2006.505
+        },
+        {
+          "ms": 1974.248
+        },
+        {
+          "ms": 1906.122
+        },
+        {
+          "ms": 1940.478
+        },
+        {
+          "ms": 1977.871
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 1974.248,
+        "minMs": 1906.122,
+        "maxMs": 2006.505,
+        "meanMs": 1961.045,
+        "stdevMs": 38.612,
+        "p95Ms": 2000.778
+      },
+      "latencyStats": {
+        "samples": 120,
+        "medianMs": 303.342,
+        "minMs": 198.79,
+        "maxMs": 557.721,
+        "meanMs": 310.011,
+        "stdevMs": 68.707,
+        "p95Ms": 437.414
+      },
+      "outputBytes": 887383,
+      "rssMB": 135.9,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "grid",
+        "imageConcurrency": 4,
+        "sharpThreads": 12,
+        "images": 24,
+        "iterations": 5
+      }
+    },
+    {
+      "id": "grid-c4-t24__avif-q55-e4",
+      "label": "grid, images=4, codec threads=24",
+      "group": "grid",
+      "runs": [
+        {
+          "ms": 1924.515
+        },
+        {
+          "ms": 1948.44
+        },
+        {
+          "ms": 1918.262
+        },
+        {
+          "ms": 1957.444
+        },
+        {
+          "ms": 2076.902
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 1948.44,
+        "minMs": 1918.262,
+        "maxMs": 2076.902,
+        "meanMs": 1965.113,
+        "stdevMs": 64.569,
+        "p95Ms": 2053.01
+      },
+      "latencyStats": {
+        "samples": 120,
+        "medianMs": 313.628,
+        "minMs": 154.836,
+        "maxMs": 598.594,
+        "meanMs": 313.537,
+        "stdevMs": 89.423,
+        "p95Ms": 471.704
+      },
+      "outputBytes": 893809,
+      "rssMB": 140.1,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "grid",
+        "imageConcurrency": 4,
+        "sharpThreads": 24,
+        "images": 24,
+        "iterations": 5
+      }
+    }
+  ],
+  "runGroups": [
+    {
+      "startedAt": "2027-01-02T07:35:52.206Z",
+      "finishedAt": "2027-01-02T07:36:04.528Z",
+      "processFixedThreads": 0,
+      "scenarioIds": [
+        "grid-c4-tmt__avif-q55-e4"
+      ]
+    },
+    {
+      "startedAt": "2027-01-02T07:35:13.402Z",
+      "finishedAt": "2027-01-02T07:35:27.846Z",
+      "processFixedThreads": 6,
+      "scenarioIds": [
+        "grid-c4-t6__avif-q55-e4"
+      ]
+    },
+    {
+      "startedAt": "2027-01-02T07:35:28.108Z",
+      "finishedAt": "2027-01-02T07:35:40.054Z",
+      "processFixedThreads": 12,
+      "scenarioIds": [
+        "grid-c4-t12__avif-q55-e4"
+      ]
+    },
+    {
+      "startedAt": "2027-01-02T07:35:40.272Z",
+      "finishedAt": "2027-01-02T07:35:51.998Z",
+      "processFixedThreads": 24,
+      "scenarioIds": [
+        "grid-c4-t24__avif-q55-e4"
+      ]
+    }
+  ]
+}

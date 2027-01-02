@@ -1,0 +1,200 @@
+{
+  "schema": "image-io-research/bench-result/v1",
+  "experiment": "007-batch-pipeline",
+  "experimentVersion": "0.2.0",
+  "startedAt": "2027-01-02T08:07:43.051Z",
+  "finishedAt": "2027-01-02T08:07:44.859Z",
+  "environment": {
+    "runtime": "node",
+    "runtimeVersion": "v24.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26300",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i7-13700KF",
+    "coresLogical": 24,
+    "memoryBytes": 34200420352,
+    "sharpVersion": "0.35.6",
+    "vipsVersion": "8.18.8",
+    "defaultSharpConcurrency": 24
+  },
+  "parameters": {
+    "source": "kodak",
+    "images": 24,
+    "iterations": 7,
+    "codecs": [
+      "jpeg-q75"
+    ],
+    "baselineImageConcurrency": 4,
+    "stages": {
+      "read": 1,
+      "decode": 1,
+      "encode": 4,
+      "write": 1
+    },
+    "queue": 4,
+    "threads": 0,
+    "fixedThreads": 0
+  },
+  "codecs": [
+    "jpeg-q75"
+  ],
+  "scenarios": [
+    {
+      "id": "current4__jpeg-q75",
+      "label": "current: 4 images in flight (sharp toFile, default codec threads)",
+      "group": "current",
+      "runs": [
+        {
+          "ms": 86.705
+        },
+        {
+          "ms": 85.552
+        },
+        {
+          "ms": 87.287
+        },
+        {
+          "ms": 85.496
+        },
+        {
+          "ms": 78.916
+        },
+        {
+          "ms": 78.449
+        },
+        {
+          "ms": 70.745
+        }
+      ],
+      "stats": {
+        "samples": 7,
+        "medianMs": 85.496,
+        "minMs": 70.745,
+        "maxMs": 87.287,
+        "meanMs": 81.879,
+        "stdevMs": 6.105,
+        "p95Ms": 87.112
+      },
+      "latencyStats": {
+        "samples": 168,
+        "medianMs": 13.526,
+        "minMs": 9.905,
+        "maxMs": 17.472,
+        "meanMs": 13.386,
+        "stdevMs": 1.455,
+        "p95Ms": 15.504
+      },
+      "outputBytes": 1585412,
+      "rssMB": 154.8,
+      "params": {
+        "codec": "jpeg-q75",
+        "architecture": "current",
+        "imageConcurrency": 4,
+        "sharpThreads": "default",
+        "images": 24,
+        "iterations": 7
+      }
+    },
+    {
+      "id": "overlap__jpeg-q75",
+      "label": "overlap: stages read=1,decode=1,encode=4,write=1, queue 4",
+      "group": "overlap",
+      "runs": [
+        {
+          "ms": 138.196
+        },
+        {
+          "ms": 135.036
+        },
+        {
+          "ms": 138.235
+        },
+        {
+          "ms": 142.06
+        },
+        {
+          "ms": 135.191
+        },
+        {
+          "ms": 140.172
+        },
+        {
+          "ms": 140.03
+        }
+      ],
+      "stats": {
+        "samples": 7,
+        "medianMs": 138.235,
+        "minMs": 135.036,
+        "maxMs": 142.06,
+        "meanMs": 138.417,
+        "stdevMs": 2.61,
+        "p95Ms": 141.494
+      },
+      "latencyStats": {
+        "samples": 168,
+        "medianMs": 36.626,
+        "minMs": 9.237,
+        "maxMs": 42.503,
+        "meanMs": 33.455,
+        "stdevMs": 8.182,
+        "p95Ms": 40.445
+      },
+      "outputBytes": 1585412,
+      "rssMB": 158.4,
+      "params": {
+        "codec": "jpeg-q75",
+        "architecture": "overlap",
+        "imageConcurrency": 4,
+        "sharpThreads": "default",
+        "images": 24,
+        "iterations": 7,
+        "stages": {
+          "read": 1,
+          "decode": 1,
+          "encode": 4,
+          "write": 1
+        },
+        "queue": 4
+      },
+      "stageStats": {
+        "read": {
+          "samples": 168,
+          "medianMs": 0.725,
+          "minMs": 0.416,
+          "maxMs": 7.097,
+          "meanMs": 0.886,
+          "stdevMs": 0.929,
+          "p95Ms": 1.084
+        },
+        "decode": {
+          "samples": 168,
+          "medianMs": 5.402,
+          "minMs": 4.213,
+          "maxMs": 8.941,
+          "meanMs": 5.466,
+          "stdevMs": 0.677,
+          "p95Ms": 6.559
+        },
+        "encode": {
+          "samples": 168,
+          "medianMs": 2.892,
+          "minMs": 2.292,
+          "maxMs": 7.273,
+          "meanMs": 3.047,
+          "stdevMs": 0.61,
+          "p95Ms": 3.974
+        },
+        "write": {
+          "samples": 168,
+          "medianMs": 0.308,
+          "minMs": 0.227,
+          "maxMs": 2.315,
+          "meanMs": 0.409,
+          "stdevMs": 0.387,
+          "p95Ms": 0.583
+        }
+      }
+    }
+  ]
+}

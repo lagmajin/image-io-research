@@ -53,7 +53,21 @@ Flags:
 --concurrency 2,4,8    pool sizes to test
 --no-save
 --smoke
+
+# v2 grid: image concurrency sweep with one fixed codec thread count.
+# --threads sets sharp.concurrency before the first sharp call (0 = default);
+# --grid-only needs --threads. Saved as results/007-batch-pipeline-grid-threads-*.{json,md}.
+--threads 0
+--grid 1x0,2x0,4x0,8x0      (thread part must equal --threads)
+--grid-only
+--codecs jpeg-q75,avif-q55-e4
 ```
+
+v2 results: [`results/007-batch-pipeline-grid-threads-win32-x64.md`](results/007-batch-pipeline-grid-threads-win32-x64.md).
+One process uses one thread count, so one pinned row = one process run (run
+`--threads` once per value). At 4 images in flight, 6 threads per image is
+22 % slower than 24; 12 and 24 are within 1.3 %. See
+[`docs/findings/2027-01-02-batch-thread-grid.md`](../../docs/findings/2027-01-02-batch-thread-grid.md).
 
 From the repo root: `npm run bench:007` (after installing here).
 
@@ -85,9 +99,29 @@ per-image latency p50/p95, total output bytes and process RSS.
   pipeline. Stage-level overlap and a tuned `UV_THREADPOOL_SIZE` are a
   planned v2.
 
+## Stage overlap (v2)
+
+`src/bench-overlap.mjs` compares the current 4-images-in-flight setup with a
+4-stage pipeline (`src/stage-pipeline.mjs`: read → decode → encode → write,
+bounded queues, one worker per stage). Result:
+[`results/007-batch-pipeline-overlap-win32-x64.md`](results/007-batch-pipeline-overlap-win32-x64.md).
+With `encode=4` the overlap was within noise of the current setup for AVIF
+(1707 vs 1746 ms) and 62 % slower for JPEG q75 (138 vs 86 ms). With
+`encode=1` it was 58 % slower for AVIF. See
+[`docs/findings/2027-01-02-stage-overlap.md`](../../docs/findings/2027-01-02-stage-overlap.md).
+
+```bash
+node src/bench-overlap.mjs --source kodak --iterations 7 --codecs avif-q55-e4 \
+  --stages read=1,decode=1,encode=4,write=1 --queue 4
+node src/bench-overlap.mjs --source kodak --iterations 7 --codecs jpeg-q75 \
+  --stages read=1,decode=1,encode=4,write=1 --queue 4
+node src/bench-overlap.mjs --smoke      # synthetic, 1 batch, no result files
+# flags: --stages read=1,decode=1,encode=4,write=1  --queue 4  --threads 0
+```
+
 ## Next
 
-- Joint sweep of image concurrency × `sharp.concurrency`.
+- ~~Joint sweep of image concurrency × `sharp.concurrency`~~ (done, v2).
 - Stage pipeline with bounded queues and prefetch.
 - Add WebP/PNG and a screen/graphics corpus.
 - Compare against a native C++ batch exporter (experiments 003/004).

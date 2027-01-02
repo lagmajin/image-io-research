@@ -89,6 +89,14 @@ findings still apply to (a) uncompressed/intermediate data, (b) many small
 files at larger scale, and (c) durable publication (fsync), but the batch
 exporter's throughput here is a **codec scheduling** problem.
 
+> **Update (007 v2):** the fixed grid measured AVIF at 4 images in flight with
+> 6, 12, 24 and default codec threads. See
+> [`2027-01-02-batch-thread-grid.md`](2027-01-02-batch-thread-grid.md):
+> 6 threads was 22 % slower (2384 ms), 12 and 24 threads were within 1.3 %
+> (1974 vs 1948 ms), and default was the same as 24 within noise.
+> Earlier grid tables were withdrawn because the thread count was set too late
+> and the warm-up did not match the measured rows.
+
 ## 5. Caveats and next
 
 - Warm cache, one CPU, one disk, 24 small images. Larger images, cold cache,
