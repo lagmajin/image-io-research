@@ -18,7 +18,8 @@ cross-platform lane.
 | `chunk-write` / `chunk-read` | Synchronous buffered `WriteFile`/`ReadFile` across 4 KiB–4 MiB chunks |
 | `direct-write` / `direct-read` | `FILE_FLAG_NO_BUFFERING` with page-aligned `VirtualAlloc` buffers and sector-multiple lengths |
 | `durability` | Buffered batch vs `FlushFileBuffers` per file vs flush-all-after-write |
-| `iocp-write` / `iocp-read` | Overlapped IO bound to an IO completion port, one request per file, sliding window of 1/4/8/16 in-flight requests |
+| `iocp-write` / `iocp-read` | Buffered overlapped IO bound to an IO completion port, one request per file, sliding window of 1/4/8/16 in-flight requests |
+| `iocp-direct-write` / `iocp-direct-read` | Same IOCP sweep with `FILE_FLAG_NO_BUFFERING` + page-aligned buffers, i.e. true device queue depth at 1 MiB per file |
 
 Default workload: 64 MiB per scenario, 5 measured iterations (+1 warm-up),
 64 × 1 MiB batch files for IOCP, 32 × 2 MiB files for durability. Smoke mode
@@ -59,9 +60,12 @@ The JSON uses the same `scenarios[]` schema as 001/005 and passes the shared
   SSD's real range).
 - Per-file fsync and batched fsync are essentially equal (~330 MiB/s) because
   each handle still issues its own flush.
-- Warm-cache IOCP overlapped batches are fast (~4.2–4.4 GB/s) but do **not**
-  scale with window size 1→16: the workload is page-cache bound. IOCP queue
-  depth is expected to matter for **direct/cold** IO with many outstanding
-  requests — the planned v2.
+- Warm-cache buffered IOCP batches are fast (~4.2–4.5 GB/s) but do **not**
+  scale with window size 1→16: the workload is page-cache bound.
+- The **direct IOCP v2** sweep (1 MiB requests) shows reads scaling ~15 % from
+  window 1→4 (462→534 MiB/s) then plateauing, while writes sit at the device
+  ceiling (~460–480 MiB/s) already at QD1. The dramatic small-block queue-depth
+  case (4–64 KiB × many files) is deferred to experiment 008; NVMe should show
+  a larger effect.
 
 See [`../../docs/findings/2027-01-02-native-d-codec-io.md`](../../docs/findings/2027-01-02-native-d-codec-io.md).

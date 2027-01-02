@@ -44,7 +44,9 @@ Interpretation:
 
 ## 2. Native Win32 IO: chunk knee, direct-IO penalty, IOCP plateau
 
-64 MiB per scenario, median of 5:
+64 MiB per scenario, median of 5. Values below are representative of the first
+full run; re-running shifts them by roughly 5–15 % (the committed result MD/JSON
+holds the latest exact samples):
 
 | Regime | 4 KiB | 64 KiB | 256 KiB | 1 MiB |
 |---|---:|---:|---:|---:|
@@ -61,10 +63,34 @@ Interpretation:
 - Durability confirmed the Node result: buffered ~2330 MiB/s vs per-file
   `FlushFileBuffers` ~337 and flush-all-after-write ~325 MiB/s. Reordering
   flushes does not reduce the number of independent flushes.
-- **IOCP overlapped batch (64 × 1 MiB, warm cache)** ran at ~4.2–4.4 GB/s with
-  essentially no scaling from window 1 to 16. At page-cache speed a single
-  outstanding 1 MiB buffered request is enough; IOCP's benefit appears with
-  many **direct/cold** outstanding requests, which is experiment 004 v2.
+- **Buffered IOCP overlapped batch (64 × 1 MiB, warm cache)** ran at
+  ~4.2–4.5 GB/s with essentially no scaling from window 1 to 16. At page-cache
+  speed a single outstanding 1 MiB buffered request is already enough.
+
+### 2.1 Direct IOCP queue-depth sweep (004 v2, same run)
+
+The v2 addition binds `FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED` files to
+the same IOCP port, with a page-aligned `VirtualAlloc` buffer per file and the
+same sliding in-flight window (64 × 1 MiB files, median of 5):
+
+| Window | direct write MiB/s | direct read MiB/s |
+|---:|---:|---:|
+| 1 | 483 | 462 |
+| 4 | 455 (noisy; p95 ≈ 473 ms) | **530** |
+| 8 | 447 | **534** |
+| 16 | 466 | **534** |
+
+- **Reads scale ~15 % (462 → 534 MiB/s) from queue depth 1 → 4, then plateau**;
+  this matches the synchronous direct-read ceiling (~429 MiB/s at 1 MiB) and
+  the SATA SSD's controller limit.
+- **Writes do not scale with the window and are already at the device ceiling
+  at QD1** (~460–480 MiB/s); the c=4 median is stable but one iteration showed
+  high variance (mean 223 ms vs median 141 ms).
+- The decisive small-block / high-queue-depth case is still untested here:
+  these are large 1 MiB requests spread over files. The 4 KiB synchronous
+  direct path was latency-bound at 32–65 MiB/s; running many 4–64 KiB
+  overlapped requests is exactly the many-small-files/tile workload queued as
+  experiment 008. On NVMe the queue-depth effect should be much larger.
 
 ## 3. D-specific engineering note
 

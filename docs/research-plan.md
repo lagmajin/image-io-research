@@ -128,7 +128,7 @@ number with a status note.
 | 001 | Node IO + compression baseline | IO | Node `fs`/`zlib` | ✅ done v1 |
 | 002 | sharp encode/decode/write baseline | Codec/IO | Node + sharp | ✅ done v1 |
 | 003 | Native codec shootout (D lane) | Codec | **D** + gamut/stb-D-port (no C++) | ✅ done v1 (JPEG q-sweep/PNG/QOI + PSNR; turbo/avif bindings pending) |
-| 004 | Native IO: overlapped / direct / IOCP (D lane) | IO | **D** + Win32 IOCP/overlapped/NO_BUFFERING | ✅ done v1 (chunk/direct/fsync/IOCP warm-cache; io_uring/mmap/cold direct-IOCP pending) |
+| 004 | Native IO: overlapped / direct / IOCP (D lane) | IO | **D** + Win32 IOCP/overlapped/NO_BUFFERING | ✅ done v2 (chunk/direct/fsync/buffered+direct IOCP QD; small-block high-QD → 008; io_uring/mmap pending) |
 | 005 | Chunk size, concurrency & durability sweep | IO | Node `fs` + UV-pool child | ✅ done v1 (chunk knee, pool ceiling, fsync policy) |
 | 006 | Real-corpus codec sweep + PSNR | Codec | sharp + Kodak + PSNR | ✅ done v1 (13 settings × 24 images; SSIM/effort sweep pending) |
 | 007 | Batch pipeline with worker pools | Pipeline | Node worker_threads + sharp | ✅ done v1 (serial-mt / serial-t1 / main pool / worker pool) |

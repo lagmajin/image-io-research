@@ -231,8 +231,9 @@ cold-cache and batch measurements are on the roadmap.
   than sharp's default PNG but ~6× slower to encode.
 - **Native IO**: buffered writes plateau ~2.3 GB/s and reads ~4.2 GB/s past
   64–256 KiB; synchronous **direct** IO is latency-bound (4 KiB: 65 MiB/s write
-  / 38 MiB/s read; 1 MiB blocks ~430 MiB/s); IOCP overlapped batches were fast
-  but flat across queue windows on warm cache.
+  / 32–38 MiB/s read; 1 MiB blocks ~430 MiB/s). Buffered IOCP batches are flat
+  across queue windows on warm cache; **direct IOCP** reads gain ~15 % at queue
+  depth 4 then saturate (~534 MiB/s), while writes are device-bound at QD1.
 - Details: [003](experiments/003-native-codec/) · [004](experiments/004-native-io/)
   · [`docs/findings/2027-01-02-native-d-codec-io.md`](docs/findings/2027-01-02-native-d-codec-io.md).
 

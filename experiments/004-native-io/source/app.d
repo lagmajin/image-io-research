@@ -417,6 +417,8 @@ struct IoCtx
     int index;
     HANDLE file;
     ubyte[] payload;
+    bool direct;
+    ubyte* directBase; // VirtualAlloc base when direct (freed by the group)
 }
 
 void issueIo(ref IoCtx ctx, bool write)
@@ -473,13 +475,19 @@ void runIocpBatch(HANDLE iocp, IoCtx[] ctxs, int concurrency, bool write)
     }
 }
 
-Scn[] iocpGroup(string rootDir, const Args args, bool write)
+Scn[] iocpGroup(string rootDir, const Args args, bool write, bool direct)
 {
     Scn[] out_;
     int n = args.fileCount;
     int each = cast(int)(totalBytes(args) / n);
-    string kind = write ? "iocp-write" : "iocp-read";
-    string dir = buildPath(rootDir, kind);
+    // Direct IO requires sector-multiple request sizes; the batch split is
+    // powers of two (full 1 MiB, smoke 0.5 MiB), so this always holds.
+    if (direct && each % 4096 != 0)
+        throw new Exception("direct IOCP batch size is not a 4 KiB multiple");
+
+    string kind = (direct ? "iocp-direct-" : "iocp-") ~ (write ? "write" : "read");
+    // Buffered and direct reads can share the same pre-created seed files.
+    string dir = buildPath(rootDir, write ? kind : "iocp-read");
     mkdirRecurse(dir);
 
     // For reads, pre-create the data files once (untimed setup).
@@ -512,27 +520,49 @@ Scn[] iocpGroup(string rootDir, const Args args, bool write)
     foreach (i; 0 .. n)
     {
         string p = buildPath(dir, format("batch-%03d.bin", i));
+        DWORD openFlags = FILE_FLAG_OVERLAPPED | (direct ? FILE_FLAG_NO_BUFFERING : 0);
         HANDLE h;
         if (write)
-            h = openWrite(p, FILE_FLAG_OVERLAPPED);
+            h = openWrite(p, openFlags);
         else
-            h = openRead(p, FILE_FLAG_OVERLAPPED);
+            h = openRead(p, openFlags);
         handles ~= h;
 
         HANDLE bound = CreateIoCompletionPort(h, iocp, 0, 0);
         if (!bound)
             throw new Exception("bind file to IOCP failed");
 
-        ubyte[] payload = new ubyte[each];
+        ubyte[] payload;
+        ubyte* directBase = null;
+        if (direct)
+        {
+            directBase = cast(ubyte*) VirtualAlloc(null, each,
+                MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+            if (!directBase)
+                throw new Exception("VirtualAlloc(IOCP direct buffer) failed");
+            payload = directBase[0 .. each];
+        }
+        else
+        {
+            payload = new ubyte[each];
+        }
         if (write)
             memset(payload.ptr, 0x6D, each);
+
         ctxs[i].index = i;
         ctxs[i].file = h;
         ctxs[i].payload = payload;
+        ctxs[i].direct = direct;
+        ctxs[i].directBase = directBase;
     }
     scope (exit)
+    {
         foreach (h; handles)
             CloseHandle(h);
+        foreach (ref ctx; ctxs)
+            if (ctx.directBase !is null)
+                VirtualFree(ctx.directBase, 0, MEM_RELEASE);
+    }
 
     foreach (c; args.levels)
     {
@@ -541,9 +571,12 @@ Scn[] iocpGroup(string rootDir, const Args args, bool write)
             runIocpBatch(iocp, ctxs, conc, write);
         });
         string id = format("%s-c%d", kind, c);
+        string mode = direct ? "DIRECT " : "";
         out_ ~= makeScn(id,
-            format("IOCP overlapped %s, window %d on %d files", write ? "write" : "read", conc, n),
-            kind, cast(long) each * n, runs, format("window=%d", conc), -1, conc);
+            format("IOCP overlapped %s%s, window %d on %d files",
+                mode, write ? "write" : "read", conc, n),
+            kind, cast(long) each * n, runs,
+            format("%swindow=%d", direct ? "direct, " : "", conc), -1, conc);
     }
     return out_;
 }
@@ -575,10 +608,14 @@ void main(string[] argv)
     Scn[] scenarios = chunkGroup(chunkDir, args, source);
     stderr.writeln("[004] durability group...");
     scenarios ~= durabilityGroup(durDir, args);
-    stderr.writeln("[004] IOCP write group...");
-    scenarios ~= iocpGroup(runtimeDir, args, true);
-    stderr.writeln("[004] IOCP read group...");
-    scenarios ~= iocpGroup(runtimeDir, args, false);
+    stderr.writeln("[004] IOCP buffered write group...");
+    scenarios ~= iocpGroup(runtimeDir, args, true, false);
+    stderr.writeln("[004] IOCP buffered read group...");
+    scenarios ~= iocpGroup(runtimeDir, args, false, false);
+    stderr.writeln("[004] IOCP direct write group...");
+    scenarios ~= iocpGroup(runtimeDir, args, true, true);
+    stderr.writeln("[004] IOCP direct read group...");
+    scenarios ~= iocpGroup(runtimeDir, args, false, true);
 
     string finishedAt = timestampIso();
 
@@ -695,6 +732,7 @@ string buildMarkdown(Scn[] scenarios, const Args args)
     string[] groupOrder = [
         "chunk-write", "chunk-read", "direct-write", "direct-read",
         "durability", "iocp-write", "iocp-read",
+        "iocp-direct-write", "iocp-direct-read",
     ];
     string[string] titles = [
         "chunk-write": "Chunked buffered writes",
@@ -702,8 +740,10 @@ string buildMarkdown(Scn[] scenarios, const Args args)
         "direct-write": "Unbuffered / direct writes (aligned)",
         "direct-read": "Unbuffered / direct reads (aligned)",
         "durability": "Durability policy (batch of files)",
-        "iocp-write": "IOCP overlapped batch writes",
-        "iocp-read": "IOCP overlapped batch reads",
+        "iocp-write": "IOCP overlapped batch writes (buffered)",
+        "iocp-read": "IOCP overlapped batch reads (buffered)",
+        "iocp-direct-write": "IOCP overlapped DIRECT writes (aligned, queue depth)",
+        "iocp-direct-read": "IOCP overlapped DIRECT reads (aligned, queue depth)",
     ];
 
     foreach (group; groupOrder)
