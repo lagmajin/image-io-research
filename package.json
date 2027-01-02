@@ -14,8 +14,10 @@
     "smoke:005": "node experiments/005-io-sweep/src/bench.mjs --smoke",
     "bench:006": "npm --prefix experiments/006-corpus-codec run bench",
     "smoke:006": "npm --prefix experiments/006-corpus-codec run smoke",
+    "bench:007": "npm --prefix experiments/007-batch-pipeline run bench",
+    "smoke:007": "npm --prefix experiments/007-batch-pipeline run smoke",
     "validate": "node scripts/validate-results.mjs",
-    "smoke": "npm run smoke:001 && npm run smoke:005 && npm run smoke:002 && npm run smoke:006"
+    "smoke": "npm run smoke:001 && npm run smoke:005 && npm run smoke:002 && npm run smoke:006 && npm run smoke:007"
   },
   "engines": {
     "node": ">=20.19.0"

@@ -131,7 +131,7 @@ number with a status note.
 | 004 | Native IO: overlapped vs io_uring vs mmap | IO | C++20, Win32, liburing | 📋 planned |
 | 005 | Chunk size, concurrency & durability sweep | IO | Node `fs` + UV-pool child | ✅ done v1 (chunk knee, pool ceiling, fsync policy) |
 | 006 | Real-corpus codec sweep + PSNR | Codec | sharp + Kodak + PSNR | ✅ done v1 (13 settings × 24 images; SSIM/effort sweep pending) |
-| 007 | Batch pipeline with worker pools | Pipeline | Node worker_threads | 📋 planned |
+| 007 | Batch pipeline with worker pools | Pipeline | Node worker_threads + sharp | ✅ done v1 (serial-mt / serial-t1 / main pool / worker pool) |
 | 008 | Many-small-files / tile workload | IO | Node + C++ scanner | 📋 planned |
 | 009 | Atomic export sets and fsync policy | IO/Pipeline | Node + native | 📋 planned |
 | 010 | Content cache and dedup | Pipeline | Node + SQLite? | 📋 planned |

@@ -1,0 +1,18 @@
+{
+  "name": "exp-007-batch-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Experiment 007: batch export pipeline comparison — serial, main-thread pool and worker_threads pool on a real image corpus.",
+  "scripts": {
+    "bench": "node src/bench.mjs",
+    "smoke": "node src/bench.mjs --smoke"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "license": "MIT"
+}

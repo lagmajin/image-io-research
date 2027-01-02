@@ -1,0 +1,696 @@
+{
+  "schema": "image-io-research/bench-result/v1",
+  "experiment": "007-batch-pipeline",
+  "experimentVersion": "0.1.0",
+  "startedAt": "2027-01-02T05:25:12.650Z",
+  "finishedAt": "2027-01-02T05:28:32.794Z",
+  "environment": {
+    "runtime": "node",
+    "runtimeVersion": "v24.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26300",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i7-13700KF",
+    "coresLogical": 24,
+    "memoryBytes": 34200420352,
+    "sharpVersion": "0.35.6",
+    "vipsVersion": "8.18.8",
+    "defaultSharpConcurrency": 24
+  },
+  "parameters": {
+    "source": "kodak",
+    "images": 24,
+    "iterations": 2,
+    "concurrencyLevels": [
+      2,
+      4,
+      8
+    ],
+    "codecs": [
+      "jpeg-q75",
+      "avif-q55-e4"
+    ]
+  },
+  "codecs": [
+    "jpeg-q75",
+    "avif-q55-e4"
+  ],
+  "scenarios": [
+    {
+      "id": "serial-mt__jpeg-q75",
+      "label": "serial, libvips default threads",
+      "group": "serial",
+      "runs": [
+        {
+          "ms": 398.474
+        },
+        {
+          "ms": 405.864
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 402.169,
+        "minMs": 398.474,
+        "maxMs": 405.864,
+        "meanMs": 402.169,
+        "stdevMs": 5.226,
+        "p95Ms": 405.494
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 16.834,
+        "minMs": 14.406,
+        "maxMs": 20.386,
+        "meanMs": 16.75,
+        "stdevMs": 1.413,
+        "p95Ms": 19.019
+      },
+      "outputBytes": 1585412,
+      "rssMB": 60.7,
+      "params": {
+        "codec": "jpeg-q75",
+        "architecture": "serial",
+        "imageConcurrency": 1,
+        "sharpThreads": "default",
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "serial-t1__jpeg-q75",
+      "label": "serial, sharp.concurrency(1)",
+      "group": "serial",
+      "runs": [
+        {
+          "ms": 329.899
+        },
+        {
+          "ms": 328.959
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 329.429,
+        "minMs": 328.959,
+        "maxMs": 329.899,
+        "meanMs": 329.429,
+        "stdevMs": 0.665,
+        "p95Ms": 329.852
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 13.592,
+        "minMs": 11.775,
+        "maxMs": 16.466,
+        "meanMs": 13.722,
+        "stdevMs": 1.083,
+        "p95Ms": 15.753
+      },
+      "outputBytes": 1585412,
+      "rssMB": 61,
+      "params": {
+        "codec": "jpeg-q75",
+        "architecture": "serial",
+        "imageConcurrency": 1,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "main-c2__jpeg-q75",
+      "label": "main-thread pool, c=2",
+      "group": "main-pool",
+      "runs": [
+        {
+          "ms": 171.437
+        },
+        {
+          "ms": 183.077
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 177.257,
+        "minMs": 171.437,
+        "maxMs": 183.077,
+        "meanMs": 177.257,
+        "stdevMs": 8.231,
+        "p95Ms": 182.495
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 14.284,
+        "minMs": 11.539,
+        "maxMs": 19.933,
+        "meanMs": 14.575,
+        "stdevMs": 1.734,
+        "p95Ms": 17.543
+      },
+      "outputBytes": 1585412,
+      "rssMB": 61.4,
+      "params": {
+        "codec": "jpeg-q75",
+        "architecture": "main-pool",
+        "imageConcurrency": 2,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "main-c4__jpeg-q75",
+      "label": "main-thread pool, c=4",
+      "group": "main-pool",
+      "runs": [
+        {
+          "ms": 93.999
+        },
+        {
+          "ms": 94.637
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 94.318,
+        "minMs": 93.999,
+        "maxMs": 94.637,
+        "meanMs": 94.318,
+        "stdevMs": 0.451,
+        "p95Ms": 94.605
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 15.468,
+        "minMs": 12.664,
+        "maxMs": 18.32,
+        "meanMs": 15.261,
+        "stdevMs": 1.257,
+        "p95Ms": 17.32
+      },
+      "outputBytes": 1585412,
+      "rssMB": 62.4,
+      "params": {
+        "codec": "jpeg-q75",
+        "architecture": "main-pool",
+        "imageConcurrency": 4,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "main-c8__jpeg-q75",
+      "label": "main-thread pool, c=8",
+      "group": "main-pool",
+      "runs": [
+        {
+          "ms": 94.423
+        },
+        {
+          "ms": 92.058
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 93.241,
+        "minMs": 92.058,
+        "maxMs": 94.423,
+        "meanMs": 93.241,
+        "stdevMs": 1.672,
+        "p95Ms": 94.305
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 29.816,
+        "minMs": 13.432,
+        "maxMs": 33.317,
+        "meanMs": 27.754,
+        "stdevMs": 5.789,
+        "p95Ms": 32.578
+      },
+      "outputBytes": 1585412,
+      "rssMB": 63.1,
+      "params": {
+        "codec": "jpeg-q75",
+        "architecture": "main-pool",
+        "imageConcurrency": 8,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "worker-c2__jpeg-q75",
+      "label": "worker pool, c=2",
+      "group": "worker-pool",
+      "runs": [
+        {
+          "ms": 163.12
+        },
+        {
+          "ms": 160.65
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 161.885,
+        "minMs": 160.65,
+        "maxMs": 163.12,
+        "meanMs": 161.885,
+        "stdevMs": 1.747,
+        "p95Ms": 162.997
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 12.986,
+        "minMs": 10.489,
+        "maxMs": 15.85,
+        "meanMs": 13.257,
+        "stdevMs": 1.213,
+        "p95Ms": 15.605
+      },
+      "outputBytes": 1585412,
+      "rssMB": 84.3,
+      "params": {
+        "codec": "jpeg-q75",
+        "architecture": "worker-pool",
+        "imageConcurrency": 2,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "worker-c4__jpeg-q75",
+      "label": "worker pool, c=4",
+      "group": "worker-pool",
+      "runs": [
+        {
+          "ms": 87.736
+        },
+        {
+          "ms": 87.167
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 87.452,
+        "minMs": 87.167,
+        "maxMs": 87.736,
+        "meanMs": 87.452,
+        "stdevMs": 0.402,
+        "p95Ms": 87.708
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 14.222,
+        "minMs": 11.666,
+        "maxMs": 17.023,
+        "meanMs": 14.062,
+        "stdevMs": 1.294,
+        "p95Ms": 16.144
+      },
+      "outputBytes": 1585412,
+      "rssMB": 105.4,
+      "params": {
+        "codec": "jpeg-q75",
+        "architecture": "worker-pool",
+        "imageConcurrency": 4,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "worker-c8__jpeg-q75",
+      "label": "worker pool, c=8",
+      "group": "worker-pool",
+      "runs": [
+        {
+          "ms": 85.859
+        },
+        {
+          "ms": 86.26
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 86.06,
+        "minMs": 85.859,
+        "maxMs": 86.26,
+        "meanMs": 86.06,
+        "stdevMs": 0.284,
+        "p95Ms": 86.24
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 26.865,
+        "minMs": 13.388,
+        "maxMs": 32.563,
+        "meanMs": 25.619,
+        "stdevMs": 5.063,
+        "p95Ms": 31.856
+      },
+      "outputBytes": 1585412,
+      "rssMB": 145,
+      "params": {
+        "codec": "jpeg-q75",
+        "architecture": "worker-pool",
+        "imageConcurrency": 8,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "serial-mt__avif-q55-e4",
+      "label": "serial, libvips default threads",
+      "group": "serial",
+      "runs": [
+        {
+          "ms": 4705.593
+        },
+        {
+          "ms": 4636.491
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 4671.042,
+        "minMs": 4636.491,
+        "maxMs": 4705.593,
+        "meanMs": 4671.042,
+        "stdevMs": 48.862,
+        "p95Ms": 4702.138
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 194.322,
+        "minMs": 132.893,
+        "maxMs": 304.307,
+        "meanMs": 194.623,
+        "stdevMs": 35.412,
+        "p95Ms": 238.523
+      },
+      "outputBytes": 893809,
+      "rssMB": 92.3,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "serial",
+        "imageConcurrency": 1,
+        "sharpThreads": "default",
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "serial-t1__avif-q55-e4",
+      "label": "serial, sharp.concurrency(1)",
+      "group": "serial",
+      "runs": [
+        {
+          "ms": 29735.073
+        },
+        {
+          "ms": 30005.797
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 29870.435,
+        "minMs": 29735.073,
+        "maxMs": 30005.797,
+        "meanMs": 29870.435,
+        "stdevMs": 191.431,
+        "p95Ms": 29992.261
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 1198.623,
+        "minMs": 916.902,
+        "maxMs": 1614.307,
+        "meanMs": 1244.598,
+        "stdevMs": 192.615,
+        "p95Ms": 1518.808
+      },
+      "outputBytes": 875344,
+      "rssMB": 76.1,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "serial",
+        "imageConcurrency": 1,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "main-c2__avif-q55-e4",
+      "label": "main-thread pool, c=2",
+      "group": "main-pool",
+      "runs": [
+        {
+          "ms": 16017.971
+        },
+        {
+          "ms": 15648.838
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 15833.405,
+        "minMs": 15648.838,
+        "maxMs": 16017.971,
+        "meanMs": 15833.405,
+        "stdevMs": 261.016,
+        "p95Ms": 15999.514
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 1238.355,
+        "minMs": 926.893,
+        "maxMs": 1669.939,
+        "meanMs": 1266.366,
+        "stdevMs": 195.932,
+        "p95Ms": 1544.727
+      },
+      "outputBytes": 875344,
+      "rssMB": 81.5,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "main-pool",
+        "imageConcurrency": 2,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "main-c4__avif-q55-e4",
+      "label": "main-thread pool, c=4",
+      "group": "main-pool",
+      "runs": [
+        {
+          "ms": 8117.59
+        },
+        {
+          "ms": 8077.27
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 8097.43,
+        "minMs": 8077.27,
+        "maxMs": 8117.59,
+        "meanMs": 8097.43,
+        "stdevMs": 28.511,
+        "p95Ms": 8115.574
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 1263.966,
+        "minMs": 928.8,
+        "maxMs": 1688.718,
+        "meanMs": 1292.393,
+        "stdevMs": 200.2,
+        "p95Ms": 1578.237
+      },
+      "outputBytes": 875344,
+      "rssMB": 68.7,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "main-pool",
+        "imageConcurrency": 4,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "main-c8__avif-q55-e4",
+      "label": "main-thread pool, c=8",
+      "group": "main-pool",
+      "runs": [
+        {
+          "ms": 8063.87
+        },
+        {
+          "ms": 8053.425
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 8058.648,
+        "minMs": 8053.425,
+        "maxMs": 8063.87,
+        "meanMs": 8058.648,
+        "stdevMs": 7.386,
+        "p95Ms": 8063.348
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 2521.075,
+        "minMs": 1015.3,
+        "maxMs": 2978.03,
+        "meanMs": 2370.685,
+        "stdevMs": 532.901,
+        "p95Ms": 2940.208
+      },
+      "outputBytes": 875344,
+      "rssMB": 93.4,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "main-pool",
+        "imageConcurrency": 8,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "worker-c2__avif-q55-e4",
+      "label": "worker pool, c=2",
+      "group": "worker-pool",
+      "runs": [
+        {
+          "ms": 15428.945
+        },
+        {
+          "ms": 15484.463
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 15456.704,
+        "minMs": 15428.945,
+        "maxMs": 15484.463,
+        "meanMs": 15456.704,
+        "stdevMs": 39.257,
+        "p95Ms": 15481.687
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 1195.222,
+        "minMs": 909.615,
+        "maxMs": 1606.308,
+        "meanMs": 1234.882,
+        "stdevMs": 189.478,
+        "p95Ms": 1497.728
+      },
+      "outputBytes": 875344,
+      "rssMB": 78.8,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "worker-pool",
+        "imageConcurrency": 2,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "worker-c4__avif-q55-e4",
+      "label": "worker pool, c=4",
+      "group": "worker-pool",
+      "runs": [
+        {
+          "ms": 8051.792
+        },
+        {
+          "ms": 8165.73
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 8108.761,
+        "minMs": 8051.792,
+        "maxMs": 8165.73,
+        "meanMs": 8108.761,
+        "stdevMs": 80.566,
+        "p95Ms": 8160.033
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 1256.441,
+        "minMs": 946.893,
+        "maxMs": 1704.441,
+        "meanMs": 1294.551,
+        "stdevMs": 201.041,
+        "p95Ms": 1594.532
+      },
+      "outputBytes": 875344,
+      "rssMB": 116.5,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "worker-pool",
+        "imageConcurrency": 4,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    },
+    {
+      "id": "worker-c8__avif-q55-e4",
+      "label": "worker pool, c=8",
+      "group": "worker-pool",
+      "runs": [
+        {
+          "ms": 8131.282
+        },
+        {
+          "ms": 8031.946
+        }
+      ],
+      "stats": {
+        "samples": 2,
+        "medianMs": 8081.614,
+        "minMs": 8031.946,
+        "maxMs": 8131.282,
+        "meanMs": 8081.614,
+        "stdevMs": 70.241,
+        "p95Ms": 8126.315
+      },
+      "latencyStats": {
+        "samples": 48,
+        "medianMs": 2564.521,
+        "minMs": 1019.846,
+        "maxMs": 2915.653,
+        "meanMs": 2370.344,
+        "stdevMs": 521.114,
+        "p95Ms": 2886.527
+      },
+      "outputBytes": 875344,
+      "rssMB": 114.7,
+      "params": {
+        "codec": "avif-q55-e4",
+        "architecture": "worker-pool",
+        "imageConcurrency": 8,
+        "sharpThreads": 1,
+        "images": 24,
+        "iterations": 2
+      }
+    }
+  ]
+}

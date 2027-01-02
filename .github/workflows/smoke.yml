@@ -55,5 +55,13 @@ jobs:
         working-directory: experiments/006-corpus-codec
         run: node src/bench.mjs --smoke
 
+      - name: Experiment 007 — install sharp dependencies
+        working-directory: experiments/007-batch-pipeline
+        run: npm ci --no-fund --no-audit
+
+      - name: Experiment 007 — batch pipeline smoke (synthetic)
+        working-directory: experiments/007-batch-pipeline
+        run: node src/bench.mjs --smoke
+
       - name: Validate committed results and manifests
         run: node scripts/validate-results.mjs

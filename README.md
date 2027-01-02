@@ -112,7 +112,10 @@ cd experiments/002-sharp-encode && npm install && npm run bench && cd ../..
 
 # Experiment 006 — real Kodak corpus codec + PSNR comparison:
 node scripts/fetch-corpus.mjs --update-manifest   # downloads 24 PNGs (git-ignored)
-cd experiments/006-corpus-codec && npm install && npm run bench
+cd experiments/006-corpus-codec && npm install && npm run bench && cd ../..
+
+# Experiment 007 — serial vs pool vs worker batch export (same corpus):
+cd experiments/007-batch-pipeline && npm install && npm run bench
 ```
 
 From the repository root you can also use:
@@ -122,6 +125,7 @@ npm run bench:001
 npm run bench:005
 npm run fetch:corpus
 npm run bench:006      # requires its own npm install first
+npm run bench:007      # requires its own npm install first
 npm run smoke          # smoke-checks every experiment that supports it
 npm run validate       # validates committed result JSON + corpus manifest
 ```
@@ -140,7 +144,7 @@ Runtime scratch files go to `data/runtime/` (git-ignored).
 | [006](experiments/006-corpus-codec/) | [Corpus codec sweep + PSNR](experiments/006-corpus-codec/README.md) | Node + sharp/libvips + Kodak corpus | 24 real photos × 13 JPEG/WebP/AVIF/PNG settings: bytes, bpp, encode/decode ms, RGB PSNR; JSON+CSV+MD | ✅ results committed |
 | 003 | Native codec shootout | C++20 / libjpeg-turbo, mozjpeg, libpng, oxipng, libavif, libjxl | Same images, same quality target, native timing | 📋 planned |
 | 004 | Native async IO | C++20, Win32 IOCP/overlapped, io_uring | Queue depth, direct IO, cold cache, native overlap | 📋 planned |
-| 007 | Batch pipeline with worker pools | Node `worker_threads` | Read/decode/encode/write overlap, images/s, RSS, pool sizing | 📋 planned |
+| [007](experiments/007-batch-pipeline/) | [Batch export pipeline](experiments/007-batch-pipeline/README.md) | Node `worker_threads` + sharp + Kodak | Serial codec-threading vs main-thread pool vs worker pool: images/s, per-image p95, RSS for JPEG & AVIF | ✅ results committed |
 | 008 | Many-small-files / tile workload | Node + native scanner | Directory scan, stat/open overhead, batching | 📋 planned |
 | 009 | Atomic export sets & fsync policy | Node + native | Temp file + rename, manifests, crash consistency | 📋 planned |
 | 010 | Content cache & dedup | Node (+ optional SQLite) | Content-addressed cache, repeated exports | 📋 planned |
@@ -201,6 +205,20 @@ cold-cache and batch measurements are on the roadmap.
   than stock JPEG. Full numbers and CSVs in
   [experiment 006](experiments/006-corpus-codec/), write-up in
   [`docs/findings/2027-01-02-io-sweep-and-corpus.md`](docs/findings/2027-01-02-io-sweep-and-corpus.md).
+
+### Third round: batch export architecture
+
+- **JPEG (fast codec)**: a 4-way image-level async pool reached **~254
+  images/s vs ~73 serial** (~3.5×) on the 24-image Kodak batch; 8-way gave
+  almost nothing and worsened tail latency. A worker pool matched it but
+  raised RSS from ~62 to ~105–145 MiB — workers did **not** help a native
+  sharp pipeline.
+- **AVIF (slow codec)**: letting libvips/aom use all cores on one image at a
+  time was **fastest (5.1 img/s)**; pinning codecs to 1 thread and running an
+  image pool plateaued at ~3 img/s. Parallelism is a joint
+  `images × codec-threads` choice, not two independent knobs.
+- Full tables in [experiment 007](experiments/007-batch-pipeline/) and
+  [`docs/findings/2027-01-02-batch-pipeline.md`](docs/findings/2027-01-02-batch-pipeline.md).
 
 ## Contributing
 
