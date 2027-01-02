@@ -1,0 +1,11 @@
+{
+  "name": "exp-003-native-codec",
+  "description": "Experiment 003: D-native image codec shootout on the Kodak corpus (gamut + D port of stb JPEG). No C++.",
+  "authors": ["lagmajin"],
+  "license": "MIT",
+  "targetType": "executable",
+  "targetPath": "build",
+  "dependencies": {
+    "gamut": "~>3.5.4"
+  }
+}

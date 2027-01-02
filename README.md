@@ -22,10 +22,13 @@ and squeeze every millisecond and byte out of image import/export pipelines:
 - **Evidence** — every claim should be backed by a reproducible benchmark with
   recorded environment, parameters, raw JSON and generated summary tables.
 
-It is intentionally language-agnostic. The first experiments use **Node.js**
-(zero-dependency IO measurements and [`sharp`](https://sharp.pixelplumbing.com/)
-/ libvips for codec work) because it gives a fast, scriptable harness. Native
-C/C++/Rust experiments are planned under the same conventions.
+It is intentionally language-agnostic. The Node.js lane (experiments 001/002/
+005/006/007) gives a fast, scriptable harness with zero-dependency IO probes
+and [`sharp`](https://sharp.pixelplumbing.com/)/libvips codecs. The **native
+lane (003/004) is written in D — no C++** — using
+[`gamut`](https://code.dlang.org/packages/gamut) for codecs and druntime's
+Win32 bindings for IOCP/direct IO. Native optimized-codec (libjpeg-turbo/
+libavif) and Rust lanes remain future work under the same conventions.
 
 ---
 
@@ -142,8 +145,8 @@ Runtime scratch files go to `data/runtime/` (git-ignored).
 | [002](experiments/002-sharp-encode/) | [sharp encode pipeline](experiments/002-sharp-encode/README.md) | Node + sharp/libvips | JPEG / mozjpeg-style / WebP / AVIF / PNG / JXL encode speed & size, encode-vs-write split, direct `toFile` vs buffer-then-write vs stream pipeline, decode speed | ✅ runnable, first results committed |
 | [005](experiments/005-io-sweep/) | [IO chunk/concurrency/durability sweep](experiments/005-io-sweep/README.md) | Node `fs`, child process | Chunk-size knee, concurrent batch IO, libuv 4-thread pool vs `UV_THREADPOOL_SIZE=24`, buffered vs per-file/batch fsync | ✅ results committed |
 | [006](experiments/006-corpus-codec/) | [Corpus codec sweep + PSNR](experiments/006-corpus-codec/README.md) | Node + sharp/libvips + Kodak corpus | 24 real photos × 13 JPEG/WebP/AVIF/PNG settings: bytes, bpp, encode/decode ms, RGB PSNR; JSON+CSV+MD | ✅ results committed |
-| 003 | Native codec shootout | C++20 / libjpeg-turbo, mozjpeg, libpng, oxipng, libavif, libjxl | Same images, same quality target, native timing | 📋 planned |
-| 004 | Native async IO | C++20, Win32 IOCP/overlapped, io_uring | Queue depth, direct IO, cold cache, native overlap | 📋 planned |
+| [003](experiments/003-native-codec/) | [Native D codec shootout](experiments/003-native-codec/README.md) | **D** + gamut (no C++) | Kodak × JPEG quality sweep / PNG / QOI: bytes, time, PSNR; cross-runtime comparison with 006 | ✅ results committed |
+| [004](experiments/004-native-io/) | [Native D / Win32 IO](experiments/004-native-io/README.md) | **D** + Win32 IOCP | Chunk sweep, `FILE_FLAG_NO_BUFFERING` direct IO, fsync policy, IOCP overlapped queue window | ✅ results committed (Windows) |
 | [007](experiments/007-batch-pipeline/) | [Batch export pipeline](experiments/007-batch-pipeline/README.md) | Node `worker_threads` + sharp + Kodak | Serial codec-threading vs main-thread pool vs worker pool: images/s, per-image p95, RSS for JPEG & AVIF | ✅ results committed |
 | 008 | Many-small-files / tile workload | Node + native scanner | Directory scan, stat/open overhead, batching | 📋 planned |
 | 009 | Atomic export sets & fsync policy | Node + native | Temp file + rename, manifests, crash consistency | 📋 planned |
@@ -219,6 +222,19 @@ cold-cache and batch measurements are on the roadmap.
   `images × codec-threads` choice, not two independent knobs.
 - Full tables in [experiment 007](experiments/007-batch-pipeline/) and
   [`docs/findings/2027-01-02-batch-pipeline.md`](docs/findings/2027-01-02-batch-pipeline.md).
+
+### Fourth round: native D codec (003) and Win32/IOCP IO (004), no C++
+
+- **D codec vs sharp**: on the same Kodak photos, the pure-D/stb JPEG produced
+  near-identical size/PSNR (q75: 62.8 KiB / 34.6 dB vs 58.4 KiB / 34.7 dB) but
+  took ~3× longer to encode and ~6.5× longer to decode; gamut PNG was smaller
+  than sharp's default PNG but ~6× slower to encode.
+- **Native IO**: buffered writes plateau ~2.3 GB/s and reads ~4.2 GB/s past
+  64–256 KiB; synchronous **direct** IO is latency-bound (4 KiB: 65 MiB/s write
+  / 38 MiB/s read; 1 MiB blocks ~430 MiB/s); IOCP overlapped batches were fast
+  but flat across queue windows on warm cache.
+- Details: [003](experiments/003-native-codec/) · [004](experiments/004-native-io/)
+  · [`docs/findings/2027-01-02-native-d-codec-io.md`](docs/findings/2027-01-02-native-d-codec-io.md).
 
 ## Contributing
 

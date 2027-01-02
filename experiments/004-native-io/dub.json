@@ -1,0 +1,8 @@
+{
+  "name": "exp-004-native-io",
+  "description": "Experiment 004: native Windows IO in D — chunked synchronous IO, unbuffered/direct IO, fsync policy and IOCP overlapped batch concurrency. No C++.",
+  "authors": ["lagmajin"],
+  "license": "MIT",
+  "targetType": "executable",
+  "targetPath": "build"
+}

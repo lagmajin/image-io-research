@@ -13,6 +13,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# D / dub (native experiments 003/004)
+.dub/
+
 # Rust / Cargo (future native experiments)
 target/
 **/*.rs.bk

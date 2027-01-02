@@ -1,0 +1,1286 @@
+{
+    "environment": {
+        "arch": "x86_64",
+        "compilerVersion": "2114",
+        "cpuLogicalCores": 24,
+        "cpuModel": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ioBackend": "Win32 synchronous WriteFile\/ReadFile, FILE_FLAG_NO_BUFFERING, FlushFileBuffers, IOCP overlapped",
+        "platform": "windows",
+        "runtime": "dmd\/native"
+    },
+    "experiment": "004-native-io",
+    "experimentVersion": "0.1.0-d",
+    "finishedAt": "20270102T150742.7342395",
+    "parameters": {
+        "chunkKBs": [
+            4,
+            16,
+            64,
+            256,
+            1024,
+            4096
+        ],
+        "directKBs": [
+            4,
+            64,
+            256,
+            1024
+        ],
+        "durFiles": 32,
+        "fileCount": 64,
+        "iterations": 5,
+        "levels": [
+            1,
+            4,
+            8,
+            16
+        ],
+        "totalMB": 64,
+        "warmup": 1
+    },
+    "scenarios": [
+        {
+            "bytes": 67108864,
+            "chunkKB": 4,
+            "concurrency": -1,
+            "detail": "4 KiB",
+            "group": "chunk-write",
+            "id": "chunk-write-4KiB",
+            "label": "synchronous buffered WriteFile, 4 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 83.722999999999999
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 117.510000000000005
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 85.4339999999999975
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 78.4890000000000043
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 80.3259999999999934
+                }
+            ],
+            "stats": {
+                "maxMs": 117.510000000000005,
+                "meanMs": 89.0960000000000036,
+                "medianMs": 83.722999999999999,
+                "minMs": 78.4890000000000043,
+                "p95Ms": 111.094999999999999,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 4,
+            "concurrency": -1,
+            "detail": "4 KiB",
+            "group": "chunk-read",
+            "id": "chunk-read-4KiB",
+            "label": "synchronous buffered ReadFile, 4 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 44.1219999999999999
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 46.296999999999997
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 45.9720000000000013
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 46.1490000000000009
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 41.4239999999999995
+                }
+            ],
+            "stats": {
+                "maxMs": 46.296999999999997,
+                "meanMs": 44.7929999999999993,
+                "medianMs": 45.9720000000000013,
+                "minMs": 41.4239999999999995,
+                "p95Ms": 46.267000000000003,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 16,
+            "concurrency": -1,
+            "detail": "16 KiB",
+            "group": "chunk-write",
+            "id": "chunk-write-16KiB",
+            "label": "synchronous buffered WriteFile, 16 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 42.4739999999999966
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 40.7209999999999965
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 39.6370000000000005
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 40.5649999999999977
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 40.0670000000000002
+                }
+            ],
+            "stats": {
+                "maxMs": 42.4739999999999966,
+                "meanMs": 40.6929999999999978,
+                "medianMs": 40.5649999999999977,
+                "minMs": 39.6370000000000005,
+                "p95Ms": 42.1229999999999976,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 16,
+            "concurrency": -1,
+            "detail": "16 KiB",
+            "group": "chunk-read",
+            "id": "chunk-read-16KiB",
+            "label": "synchronous buffered ReadFile, 16 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 22.9529999999999994
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 22.8939999999999984
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 22.8150000000000013
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 22.0990000000000002
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 22.8449999999999989
+                }
+            ],
+            "stats": {
+                "maxMs": 22.9529999999999994,
+                "meanMs": 22.7210000000000001,
+                "medianMs": 22.8449999999999989,
+                "minMs": 22.0990000000000002,
+                "p95Ms": 22.9409999999999989,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 64,
+            "concurrency": -1,
+            "detail": "64 KiB",
+            "group": "chunk-write",
+            "id": "chunk-write-64KiB",
+            "label": "synchronous buffered WriteFile, 64 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 30.4720000000000013
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 30.1170000000000009
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 29.5079999999999991
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 30.2250000000000014
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 30.5159999999999982
+                }
+            ],
+            "stats": {
+                "maxMs": 30.5159999999999982,
+                "meanMs": 30.1679999999999993,
+                "medianMs": 30.2250000000000014,
+                "minMs": 29.5079999999999991,
+                "p95Ms": 30.5070000000000014,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 64,
+            "concurrency": -1,
+            "detail": "64 KiB",
+            "group": "chunk-read",
+            "id": "chunk-read-64KiB",
+            "label": "synchronous buffered ReadFile, 64 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 16.2899999999999991
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 16.3649999999999984
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 16.6189999999999998
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 16.0429999999999993
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 16.2759999999999998
+                }
+            ],
+            "stats": {
+                "maxMs": 16.6189999999999998,
+                "meanMs": 16.3189999999999991,
+                "medianMs": 16.2899999999999991,
+                "minMs": 16.0429999999999993,
+                "p95Ms": 16.5680000000000014,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 256,
+            "concurrency": -1,
+            "detail": "256 KiB",
+            "group": "chunk-write",
+            "id": "chunk-write-256KiB",
+            "label": "synchronous buffered WriteFile, 256 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 27.0970000000000013
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 27.6920000000000002
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 27.3399999999999999
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 27.4140000000000015
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 29.3530000000000015
+                }
+            ],
+            "stats": {
+                "maxMs": 29.3530000000000015,
+                "meanMs": 27.7789999999999999,
+                "medianMs": 27.4140000000000015,
+                "minMs": 27.0970000000000013,
+                "p95Ms": 29.0210000000000008,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 256,
+            "concurrency": -1,
+            "detail": "256 KiB",
+            "group": "chunk-read",
+            "id": "chunk-read-256KiB",
+            "label": "synchronous buffered ReadFile, 256 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 14.952
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.0779999999999994
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.1180000000000003
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.0329999999999995
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.7870000000000008
+                }
+            ],
+            "stats": {
+                "maxMs": 15.1180000000000003,
+                "meanMs": 14.9939999999999998,
+                "medianMs": 15.0329999999999995,
+                "minMs": 14.7870000000000008,
+                "p95Ms": 15.1099999999999994,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 1024,
+            "concurrency": -1,
+            "detail": "1024 KiB",
+            "group": "chunk-write",
+            "id": "chunk-write-1024KiB",
+            "label": "synchronous buffered WriteFile, 1024 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 28.5249999999999986
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 27.4089999999999989
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 28.4179999999999993
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 27.1950000000000003
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 28.1439999999999984
+                }
+            ],
+            "stats": {
+                "maxMs": 28.5249999999999986,
+                "meanMs": 27.9379999999999988,
+                "medianMs": 28.1439999999999984,
+                "minMs": 27.1950000000000003,
+                "p95Ms": 28.5040000000000013,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 1024,
+            "concurrency": -1,
+            "detail": "1024 KiB",
+            "group": "chunk-read",
+            "id": "chunk-read-1024KiB",
+            "label": "synchronous buffered ReadFile, 1024 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 15.0399999999999991
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.0340000000000007
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.9079999999999995
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.1470000000000002
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.9079999999999995
+                }
+            ],
+            "stats": {
+                "maxMs": 15.1470000000000002,
+                "meanMs": 15.0069999999999997,
+                "medianMs": 15.0340000000000007,
+                "minMs": 14.9079999999999995,
+                "p95Ms": 15.1259999999999994,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 4096,
+            "concurrency": -1,
+            "detail": "4096 KiB",
+            "group": "chunk-write",
+            "id": "chunk-write-4096KiB",
+            "label": "synchronous buffered WriteFile, 4096 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 27.6580000000000013
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 27.8780000000000001
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 29.652000000000001
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 28.1690000000000005
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 27.8350000000000009
+                }
+            ],
+            "stats": {
+                "maxMs": 29.652000000000001,
+                "meanMs": 28.2379999999999995,
+                "medianMs": 27.8780000000000001,
+                "minMs": 27.6580000000000013,
+                "p95Ms": 29.3550000000000004,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 4096,
+            "concurrency": -1,
+            "detail": "4096 KiB",
+            "group": "chunk-read",
+            "id": "chunk-read-4096KiB",
+            "label": "synchronous buffered ReadFile, 4096 KiB chunks",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 15.6590000000000007
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 17.0970000000000013
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 16.7040000000000006
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 16.1400000000000006
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 16.5180000000000007
+                }
+            ],
+            "stats": {
+                "maxMs": 17.0970000000000013,
+                "meanMs": 16.4239999999999995,
+                "medianMs": 16.5180000000000007,
+                "minMs": 15.6590000000000007,
+                "p95Ms": 17.0180000000000007,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 4,
+            "concurrency": -1,
+            "detail": "4 KiB direct",
+            "group": "direct-write",
+            "id": "direct-write-4KiB",
+            "label": "FILE_FLAG_NO_BUFFERING write, 4 KiB aligned",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 976.337999999999965
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 1005.21900000000005
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 1019.77099999999996
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 983.277000000000044
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 943.812999999999988
+                }
+            ],
+            "stats": {
+                "maxMs": 1019.77099999999996,
+                "meanMs": 985.683999999999969,
+                "medianMs": 983.277000000000044,
+                "minMs": 943.812999999999988,
+                "p95Ms": 1016.86099999999999,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 4,
+            "concurrency": -1,
+            "detail": "4 KiB direct",
+            "group": "direct-read",
+            "id": "direct-read-4KiB",
+            "label": "FILE_FLAG_NO_BUFFERING read, 4 KiB aligned",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 1840.88000000000011
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 1679.22000000000003
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 1685.92900000000009
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 1684.13599999999997
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 1717.47399999999993
+                }
+            ],
+            "stats": {
+                "maxMs": 1840.88000000000011,
+                "meanMs": 1721.52800000000002,
+                "medianMs": 1685.92900000000009,
+                "minMs": 1679.22000000000003,
+                "p95Ms": 1816.19900000000007,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 64,
+            "concurrency": -1,
+            "detail": "64 KiB direct",
+            "group": "direct-write",
+            "id": "direct-write-64KiB",
+            "label": "FILE_FLAG_NO_BUFFERING write, 64 KiB aligned",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 190.323000000000008
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 187.203000000000003
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 186.016999999999996
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 199.566000000000003
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 195.39500000000001
+                }
+            ],
+            "stats": {
+                "maxMs": 199.566000000000003,
+                "meanMs": 191.700999999999993,
+                "medianMs": 190.323000000000008,
+                "minMs": 186.016999999999996,
+                "p95Ms": 198.731999999999999,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 64,
+            "concurrency": -1,
+            "detail": "64 KiB direct",
+            "group": "direct-read",
+            "id": "direct-read-64KiB",
+            "label": "FILE_FLAG_NO_BUFFERING read, 64 KiB aligned",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 346.483000000000004
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 345.423000000000002
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 345.190999999999974
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 363.103999999999985
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 344.769000000000005
+                }
+            ],
+            "stats": {
+                "maxMs": 363.103999999999985,
+                "meanMs": 348.994000000000028,
+                "medianMs": 345.423000000000002,
+                "minMs": 344.769000000000005,
+                "p95Ms": 359.779999999999973,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 256,
+            "concurrency": -1,
+            "detail": "256 KiB direct",
+            "group": "direct-write",
+            "id": "direct-write-256KiB",
+            "label": "FILE_FLAG_NO_BUFFERING write, 256 KiB aligned",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 148.763000000000005
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 149.141999999999996
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 160.483000000000004
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 147.813999999999993
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 161.65100000000001
+                }
+            ],
+            "stats": {
+                "maxMs": 161.65100000000001,
+                "meanMs": 153.570999999999998,
+                "medianMs": 149.141999999999996,
+                "minMs": 147.813999999999993,
+                "p95Ms": 161.417000000000002,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 256,
+            "concurrency": -1,
+            "detail": "256 KiB direct",
+            "group": "direct-read",
+            "id": "direct-read-256KiB",
+            "label": "FILE_FLAG_NO_BUFFERING read, 256 KiB aligned",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 196.050999999999988
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 194.269000000000005
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 276.934000000000026
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 198.224999999999994
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 194.751000000000005
+                }
+            ],
+            "stats": {
+                "maxMs": 276.934000000000026,
+                "meanMs": 212.045999999999992,
+                "medianMs": 196.050999999999988,
+                "minMs": 194.269000000000005,
+                "p95Ms": 261.192000000000007,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 1024,
+            "concurrency": -1,
+            "detail": "1024 KiB direct",
+            "group": "direct-write",
+            "id": "direct-write-1024KiB",
+            "label": "FILE_FLAG_NO_BUFFERING write, 1024 KiB aligned",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 140.092999999999989
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 149.27600000000001
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 137.223000000000013
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 139.811000000000007
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 137.169999999999987
+                }
+            ],
+            "stats": {
+                "maxMs": 149.27600000000001,
+                "meanMs": 140.715000000000003,
+                "medianMs": 139.811000000000007,
+                "minMs": 137.169999999999987,
+                "p95Ms": 147.438999999999993,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": 1024,
+            "concurrency": -1,
+            "detail": "1024 KiB direct",
+            "group": "direct-read",
+            "id": "direct-read-1024KiB",
+            "label": "FILE_FLAG_NO_BUFFERING read, 1024 KiB aligned",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 149.317000000000007
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 149.467999999999989
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 163.865000000000009
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 149.00200000000001
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 149.081999999999994
+                }
+            ],
+            "stats": {
+                "maxMs": 163.865000000000009,
+                "meanMs": 152.146999999999991,
+                "medianMs": 149.317000000000007,
+                "minMs": 149.00200000000001,
+                "p95Ms": 160.98599999999999,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": -1,
+            "concurrency": -1,
+            "detail": "buffered",
+            "group": "durability",
+            "id": "durability-buffered",
+            "label": "buffered writes, no flush",
+            "policy": "buffered",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 27.1600000000000001
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 26.9920000000000009
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 27.6700000000000017
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 28.152000000000001
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 27.4699999999999989
+                }
+            ],
+            "stats": {
+                "maxMs": 28.152000000000001,
+                "meanMs": 27.4890000000000008,
+                "medianMs": 27.4699999999999989,
+                "minMs": 26.9920000000000009,
+                "p95Ms": 28.0560000000000009,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": -1,
+            "concurrency": -1,
+            "detail": "fsync each",
+            "group": "durability",
+            "id": "durability-fsync-each",
+            "label": "FlushFileBuffers per file",
+            "policy": "fsync-per-file",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 190.157000000000011
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 199.501000000000005
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 186.507000000000005
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 198.381
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 188.625
+                }
+            ],
+            "stats": {
+                "maxMs": 199.501000000000005,
+                "meanMs": 192.633999999999986,
+                "medianMs": 190.157000000000011,
+                "minMs": 186.507000000000005,
+                "p95Ms": 199.276999999999987,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": -1,
+            "concurrency": -1,
+            "detail": "fsync batch",
+            "group": "durability",
+            "id": "durability-fsync-batch",
+            "label": "write all, then flush all handles",
+            "policy": "fsync-batch",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 204.337999999999994
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 194.450999999999993
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 196.641999999999996
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 194.467999999999989
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 208.794000000000011
+                }
+            ],
+            "stats": {
+                "maxMs": 208.794000000000011,
+                "meanMs": 199.739000000000004,
+                "medianMs": 196.641999999999996,
+                "minMs": 194.450999999999993,
+                "p95Ms": 207.902999999999992,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": -1,
+            "concurrency": 1,
+            "detail": "window=1",
+            "group": "iocp-write",
+            "id": "iocp-write-c1",
+            "label": "IOCP overlapped write, window 1 on 64 files",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 22.7590000000000003
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.3070000000000004
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.9329999999999998
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.1460000000000008
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.2699999999999996
+                }
+            ],
+            "stats": {
+                "maxMs": 22.7590000000000003,
+                "meanMs": 16.6829999999999998,
+                "medianMs": 15.2699999999999996,
+                "minMs": 14.9329999999999998,
+                "p95Ms": 21.2689999999999984,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": -1,
+            "concurrency": 4,
+            "detail": "window=4",
+            "group": "iocp-write",
+            "id": "iocp-write-c4",
+            "label": "IOCP overlapped write, window 4 on 64 files",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 15.157
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.1829999999999998
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.3510000000000009
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.1460000000000008
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.016
+                }
+            ],
+            "stats": {
+                "maxMs": 15.3510000000000009,
+                "meanMs": 15.1709999999999994,
+                "medianMs": 15.157,
+                "minMs": 15.016,
+                "p95Ms": 15.3170000000000002,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": -1,
+            "concurrency": 8,
+            "detail": "window=8",
+            "group": "iocp-write",
+            "id": "iocp-write-c8",
+            "label": "IOCP overlapped write, window 8 on 64 files",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 15.0939999999999994
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.7910000000000004
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.1120000000000001
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.2370000000000001
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.2170000000000005
+                }
+            ],
+            "stats": {
+                "maxMs": 15.2370000000000001,
+                "meanMs": 15.0899999999999999,
+                "medianMs": 15.1120000000000001,
+                "minMs": 14.7910000000000004,
+                "p95Ms": 15.2330000000000005,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": -1,
+            "concurrency": 16,
+            "detail": "window=16",
+            "group": "iocp-write",
+            "id": "iocp-write-c16",
+            "label": "IOCP overlapped write, window 16 on 64 files",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 15.1910000000000007
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.8770000000000007
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.1020000000000003
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.5239999999999991
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.0399999999999991
+                }
+            ],
+            "stats": {
+                "maxMs": 15.1910000000000007,
+                "meanMs": 14.9469999999999992,
+                "medianMs": 15.0399999999999991,
+                "minMs": 14.5239999999999991,
+                "p95Ms": 15.173,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": -1,
+            "concurrency": 1,
+            "detail": "window=1",
+            "group": "iocp-read",
+            "id": "iocp-read-c1",
+            "label": "IOCP overlapped read, window 1 on 64 files",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 14.9770000000000003
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 15.1010000000000009
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.8450000000000006
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.3499999999999996
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.5619999999999994
+                }
+            ],
+            "stats": {
+                "maxMs": 15.1010000000000009,
+                "meanMs": 14.7669999999999995,
+                "medianMs": 14.8450000000000006,
+                "minMs": 14.3499999999999996,
+                "p95Ms": 15.0760000000000005,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": -1,
+            "concurrency": 4,
+            "detail": "window=4",
+            "group": "iocp-read",
+            "id": "iocp-read-c4",
+            "label": "IOCP overlapped read, window 4 on 64 files",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 15.9710000000000001
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.8330000000000002
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.4369999999999994
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.4410000000000007
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.5779999999999994
+                }
+            ],
+            "stats": {
+                "maxMs": 15.9710000000000001,
+                "meanMs": 14.8520000000000003,
+                "medianMs": 14.5779999999999994,
+                "minMs": 14.4369999999999994,
+                "p95Ms": 15.7430000000000003,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": -1,
+            "concurrency": 8,
+            "detail": "window=8",
+            "group": "iocp-read",
+            "id": "iocp-read-c8",
+            "label": "IOCP overlapped read, window 8 on 64 files",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 14.6560000000000006
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.5609999999999999
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.6609999999999996
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.734
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.6120000000000001
+                }
+            ],
+            "stats": {
+                "maxMs": 14.734,
+                "meanMs": 14.6449999999999996,
+                "medianMs": 14.6560000000000006,
+                "minMs": 14.5609999999999999,
+                "p95Ms": 14.7189999999999994,
+                "samples": 5
+            }
+        },
+        {
+            "bytes": 67108864,
+            "chunkKB": -1,
+            "concurrency": 16,
+            "detail": "window=16",
+            "group": "iocp-read",
+            "id": "iocp-read-c16",
+            "label": "IOCP overlapped read, window 16 on 64 files",
+            "policy": "",
+            "runs": [
+                {
+                    "bytes": 67108864,
+                    "ms": 14.6229999999999993
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.6760000000000002
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.6600000000000001
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.4000000000000004
+                },
+                {
+                    "bytes": 67108864,
+                    "ms": 14.5090000000000003
+                }
+            ],
+            "stats": {
+                "maxMs": 14.6760000000000002,
+                "meanMs": 14.5739999999999998,
+                "medianMs": 14.6229999999999993,
+                "minMs": 14.4000000000000004,
+                "p95Ms": 14.673,
+                "samples": 5
+            }
+        }
+    ],
+    "schema": "image-io-research\/bench-result\/v1",
+    "skipped": [],
+    "startedAt": "20270102T150742.7342395"
+}

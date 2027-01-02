@@ -1,0 +1,8 @@
+{
+	"fileVersion": 1,
+	"versions": {
+		"gamut": "3.5.4",
+		"intel-intrinsics": "1.14.13",
+		"miniz": "0.0.4"
+	}
+}
