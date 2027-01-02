@@ -36,6 +36,9 @@ jobs:
       - name: Experiment 001 — zero-dependency IO baseline
         run: node experiments/001-node-io-baseline/src/bench.mjs --smoke
 
+      - name: Experiment 005 — IO chunk/concurrency/durability sweep
+        run: node experiments/005-io-sweep/src/bench.mjs --smoke
+
       - name: Experiment 002 — install sharp dependencies
         working-directory: experiments/002-sharp-encode
         run: npm ci --no-fund --no-audit
@@ -44,5 +47,13 @@ jobs:
         working-directory: experiments/002-sharp-encode
         run: node src/bench.mjs --smoke
 
-      - name: Validate committed result JSON files
+      - name: Experiment 006 — install sharp dependencies
+        working-directory: experiments/006-corpus-codec
+        run: npm ci --no-fund --no-audit
+
+      - name: Experiment 006 — corpus codec smoke (synthetic)
+        working-directory: experiments/006-corpus-codec
+        run: node src/bench.mjs --smoke
+
+      - name: Validate committed results and manifests
         run: node scripts/validate-results.mjs

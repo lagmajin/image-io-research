@@ -1,0 +1,2011 @@
+{
+  "schema": "image-io-research/bench-result/v1",
+  "experiment": "005-io-sweep",
+  "experimentVersion": "0.1.0",
+  "startedAt": "2027-01-02T05:00:20.651Z",
+  "finishedAt": "2027-01-02T05:00:42.137Z",
+  "environment": {
+    "runtime": "node",
+    "runtimeVersion": "v24.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26300",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i7-13700KF",
+    "coresLogical": 24,
+    "memoryBytes": 34200420352,
+    "uvThreadpoolSize": 4,
+    "uvThreadpoolSource": "libuv default (UV_THREADPOOL_SIZE unset)"
+  },
+  "parameters": {
+    "totalMB": 64,
+    "totalBytes": 67108864,
+    "iterations": 5,
+    "warmup": 1,
+    "chunkSizesKB": [
+      4,
+      16,
+      64,
+      256,
+      1024,
+      4096
+    ],
+    "concurrencyLevels": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      24
+    ],
+    "fileCount": 64,
+    "fileBytes": 1048576,
+    "durabilityFiles": 32,
+    "durabilityBytes": 2097152,
+    "uvThreadpool": 24,
+    "compareThreadpool": true
+  },
+  "scenarios": [
+    {
+      "id": "chunk-write-stream-4KiB",
+      "label": "chunked write stream, 4KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 4,
+        "chunkBytes": 4096
+      },
+      "runs": [
+        {
+          "ms": 338.355,
+          "bytes": 67108864
+        },
+        {
+          "ms": 343.038,
+          "bytes": 67108864
+        },
+        {
+          "ms": 319.589,
+          "bytes": 67108864
+        },
+        {
+          "ms": 302.233,
+          "bytes": 67108864
+        },
+        {
+          "ms": 301.75,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 319.589,
+        "minMs": 301.75,
+        "maxMs": 343.038,
+        "meanMs": 320.993,
+        "stdevMs": 19.44,
+        "p95Ms": 342.101
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-write-fd-4KiB",
+      "label": "FileHandle.write loop, 4KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 4,
+        "chunkBytes": 4096
+      },
+      "runs": [
+        {
+          "ms": 589.493,
+          "bytes": 67108864
+        },
+        {
+          "ms": 585.87,
+          "bytes": 67108864
+        },
+        {
+          "ms": 591.64,
+          "bytes": 67108864
+        },
+        {
+          "ms": 577.713,
+          "bytes": 67108864
+        },
+        {
+          "ms": 578.911,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 585.87,
+        "minMs": 577.713,
+        "maxMs": 591.64,
+        "meanMs": 584.725,
+        "stdevMs": 6.222,
+        "p95Ms": 591.211
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-read-stream-4KiB",
+      "label": "chunked read stream, 4KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 4,
+        "chunkBytes": 4096
+      },
+      "runs": [
+        {
+          "ms": 539.174,
+          "bytes": 67108864
+        },
+        {
+          "ms": 515.298,
+          "bytes": 67108864
+        },
+        {
+          "ms": 521.074,
+          "bytes": 67108864
+        },
+        {
+          "ms": 521.737,
+          "bytes": 67108864
+        },
+        {
+          "ms": 511.883,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 521.074,
+        "minMs": 511.883,
+        "maxMs": 539.174,
+        "meanMs": 521.833,
+        "stdevMs": 10.524,
+        "p95Ms": 535.687
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-write-stream-16KiB",
+      "label": "chunked write stream, 16KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 16,
+        "chunkBytes": 16384
+      },
+      "runs": [
+        {
+          "ms": 156.771,
+          "bytes": 67108864
+        },
+        {
+          "ms": 150.189,
+          "bytes": 67108864
+        },
+        {
+          "ms": 151.386,
+          "bytes": 67108864
+        },
+        {
+          "ms": 147.875,
+          "bytes": 67108864
+        },
+        {
+          "ms": 146.028,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 150.189,
+        "minMs": 146.028,
+        "maxMs": 156.771,
+        "meanMs": 150.45,
+        "stdevMs": 4.095,
+        "p95Ms": 155.694
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-write-fd-16KiB",
+      "label": "FileHandle.write loop, 16KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 16,
+        "chunkBytes": 16384
+      },
+      "runs": [
+        {
+          "ms": 168.639,
+          "bytes": 67108864
+        },
+        {
+          "ms": 163.423,
+          "bytes": 67108864
+        },
+        {
+          "ms": 162.043,
+          "bytes": 67108864
+        },
+        {
+          "ms": 161.958,
+          "bytes": 67108864
+        },
+        {
+          "ms": 164.616,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 163.423,
+        "minMs": 161.958,
+        "maxMs": 168.639,
+        "meanMs": 164.136,
+        "stdevMs": 2.745,
+        "p95Ms": 167.834
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-read-stream-16KiB",
+      "label": "chunked read stream, 16KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 16,
+        "chunkBytes": 16384
+      },
+      "runs": [
+        {
+          "ms": 166.674,
+          "bytes": 67108864
+        },
+        {
+          "ms": 167.915,
+          "bytes": 67108864
+        },
+        {
+          "ms": 164.263,
+          "bytes": 67108864
+        },
+        {
+          "ms": 162.85,
+          "bytes": 67108864
+        },
+        {
+          "ms": 163.265,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 164.263,
+        "minMs": 162.85,
+        "maxMs": 167.915,
+        "meanMs": 164.993,
+        "stdevMs": 2.207,
+        "p95Ms": 167.667
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-write-stream-64KiB",
+      "label": "chunked write stream, 64KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 64,
+        "chunkBytes": 65536
+      },
+      "runs": [
+        {
+          "ms": 57.177,
+          "bytes": 67108864
+        },
+        {
+          "ms": 56.53,
+          "bytes": 67108864
+        },
+        {
+          "ms": 56.412,
+          "bytes": 67108864
+        },
+        {
+          "ms": 56.64,
+          "bytes": 67108864
+        },
+        {
+          "ms": 58.519,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 56.64,
+        "minMs": 56.412,
+        "maxMs": 58.519,
+        "meanMs": 57.056,
+        "stdevMs": 0.869,
+        "p95Ms": 58.251
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-write-fd-64KiB",
+      "label": "FileHandle.write loop, 64KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 64,
+        "chunkBytes": 65536
+      },
+      "runs": [
+        {
+          "ms": 62.966,
+          "bytes": 67108864
+        },
+        {
+          "ms": 64.398,
+          "bytes": 67108864
+        },
+        {
+          "ms": 62.166,
+          "bytes": 67108864
+        },
+        {
+          "ms": 62.178,
+          "bytes": 67108864
+        },
+        {
+          "ms": 61.506,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 62.178,
+        "minMs": 61.506,
+        "maxMs": 64.398,
+        "meanMs": 62.643,
+        "stdevMs": 1.109,
+        "p95Ms": 64.112
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-read-stream-64KiB",
+      "label": "chunked read stream, 64KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 64,
+        "chunkBytes": 65536
+      },
+      "runs": [
+        {
+          "ms": 79.704,
+          "bytes": 67108864
+        },
+        {
+          "ms": 81.539,
+          "bytes": 67108864
+        },
+        {
+          "ms": 81.344,
+          "bytes": 67108864
+        },
+        {
+          "ms": 83.419,
+          "bytes": 67108864
+        },
+        {
+          "ms": 80.178,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 81.344,
+        "minMs": 79.704,
+        "maxMs": 83.419,
+        "meanMs": 81.237,
+        "stdevMs": 1.444,
+        "p95Ms": 83.043
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-write-stream-256KiB",
+      "label": "chunked write stream, 256KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 256,
+        "chunkBytes": 262144
+      },
+      "runs": [
+        {
+          "ms": 35.008,
+          "bytes": 67108864
+        },
+        {
+          "ms": 33.4,
+          "bytes": 67108864
+        },
+        {
+          "ms": 34.397,
+          "bytes": 67108864
+        },
+        {
+          "ms": 34.016,
+          "bytes": 67108864
+        },
+        {
+          "ms": 34.19,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 34.19,
+        "minMs": 33.4,
+        "maxMs": 35.008,
+        "meanMs": 34.202,
+        "stdevMs": 0.584,
+        "p95Ms": 34.886
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-write-fd-256KiB",
+      "label": "FileHandle.write loop, 256KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 256,
+        "chunkBytes": 262144
+      },
+      "runs": [
+        {
+          "ms": 36.966,
+          "bytes": 67108864
+        },
+        {
+          "ms": 35.553,
+          "bytes": 67108864
+        },
+        {
+          "ms": 35.613,
+          "bytes": 67108864
+        },
+        {
+          "ms": 34.251,
+          "bytes": 67108864
+        },
+        {
+          "ms": 34.333,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 35.553,
+        "minMs": 34.251,
+        "maxMs": 36.966,
+        "meanMs": 35.343,
+        "stdevMs": 1.114,
+        "p95Ms": 36.695
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-read-stream-256KiB",
+      "label": "chunked read stream, 256KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 256,
+        "chunkBytes": 262144
+      },
+      "runs": [
+        {
+          "ms": 48.346,
+          "bytes": 67108864
+        },
+        {
+          "ms": 48.179,
+          "bytes": 67108864
+        },
+        {
+          "ms": 46.708,
+          "bytes": 67108864
+        },
+        {
+          "ms": 49.428,
+          "bytes": 67108864
+        },
+        {
+          "ms": 48.369,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 48.346,
+        "minMs": 46.708,
+        "maxMs": 49.428,
+        "meanMs": 48.206,
+        "stdevMs": 0.973,
+        "p95Ms": 49.216
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-write-stream-1024KiB",
+      "label": "chunked write stream, 1024KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 1024,
+        "chunkBytes": 1048576
+      },
+      "runs": [
+        {
+          "ms": 27.743,
+          "bytes": 67108864
+        },
+        {
+          "ms": 26.72,
+          "bytes": 67108864
+        },
+        {
+          "ms": 27.292,
+          "bytes": 67108864
+        },
+        {
+          "ms": 27.064,
+          "bytes": 67108864
+        },
+        {
+          "ms": 27.776,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 27.292,
+        "minMs": 26.72,
+        "maxMs": 27.776,
+        "meanMs": 27.319,
+        "stdevMs": 0.451,
+        "p95Ms": 27.769
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-write-fd-1024KiB",
+      "label": "FileHandle.write loop, 1024KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 1024,
+        "chunkBytes": 1048576
+      },
+      "runs": [
+        {
+          "ms": 27.992,
+          "bytes": 67108864
+        },
+        {
+          "ms": 27.73,
+          "bytes": 67108864
+        },
+        {
+          "ms": 27.414,
+          "bytes": 67108864
+        },
+        {
+          "ms": 28.018,
+          "bytes": 67108864
+        },
+        {
+          "ms": 27.984,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 27.984,
+        "minMs": 27.414,
+        "maxMs": 28.018,
+        "meanMs": 27.828,
+        "stdevMs": 0.259,
+        "p95Ms": 28.013
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-read-stream-1024KiB",
+      "label": "chunked read stream, 1024KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 1024,
+        "chunkBytes": 1048576
+      },
+      "runs": [
+        {
+          "ms": 33.586,
+          "bytes": 67108864
+        },
+        {
+          "ms": 33.474,
+          "bytes": 67108864
+        },
+        {
+          "ms": 35.974,
+          "bytes": 67108864
+        },
+        {
+          "ms": 34.051,
+          "bytes": 67108864
+        },
+        {
+          "ms": 34.245,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 34.051,
+        "minMs": 33.474,
+        "maxMs": 35.974,
+        "meanMs": 34.266,
+        "stdevMs": 1.007,
+        "p95Ms": 35.628
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-write-stream-4096KiB",
+      "label": "chunked write stream, 4096KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 4096,
+        "chunkBytes": 4194304
+      },
+      "runs": [
+        {
+          "ms": 26.555,
+          "bytes": 67108864
+        },
+        {
+          "ms": 25.766,
+          "bytes": 67108864
+        },
+        {
+          "ms": 25.303,
+          "bytes": 67108864
+        },
+        {
+          "ms": 26.013,
+          "bytes": 67108864
+        },
+        {
+          "ms": 25.6,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 25.766,
+        "minMs": 25.303,
+        "maxMs": 26.555,
+        "meanMs": 25.847,
+        "stdevMs": 0.472,
+        "p95Ms": 26.447
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-write-fd-4096KiB",
+      "label": "FileHandle.write loop, 4096KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 4096,
+        "chunkBytes": 4194304
+      },
+      "runs": [
+        {
+          "ms": 26.879,
+          "bytes": 67108864
+        },
+        {
+          "ms": 26.123,
+          "bytes": 67108864
+        },
+        {
+          "ms": 25.341,
+          "bytes": 67108864
+        },
+        {
+          "ms": 26.085,
+          "bytes": 67108864
+        },
+        {
+          "ms": 25.457,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 26.085,
+        "minMs": 25.341,
+        "maxMs": 26.879,
+        "meanMs": 25.977,
+        "stdevMs": 0.617,
+        "p95Ms": 26.728
+      },
+      "notes": []
+    },
+    {
+      "id": "chunk-read-stream-4096KiB",
+      "label": "chunked read stream, 4096KiB",
+      "group": "chunk",
+      "bytes": 67108864,
+      "params": {
+        "chunkKB": 4096,
+        "chunkBytes": 4194304
+      },
+      "runs": [
+        {
+          "ms": 32.893,
+          "bytes": 67108864
+        },
+        {
+          "ms": 32.98,
+          "bytes": 67108864
+        },
+        {
+          "ms": 31.698,
+          "bytes": 67108864
+        },
+        {
+          "ms": 31.339,
+          "bytes": 67108864
+        },
+        {
+          "ms": 32.172,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 32.172,
+        "minMs": 31.339,
+        "maxMs": 32.98,
+        "meanMs": 32.216,
+        "stdevMs": 0.721,
+        "p95Ms": 32.963
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-write-c1",
+      "label": "parallel batch write, concurrency 1",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 1,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 41.1,
+          "bytes": 67108864
+        },
+        {
+          "ms": 40.603,
+          "bytes": 67108864
+        },
+        {
+          "ms": 39.52,
+          "bytes": 67108864
+        },
+        {
+          "ms": 39.747,
+          "bytes": 67108864
+        },
+        {
+          "ms": 41.648,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 40.603,
+        "minMs": 39.52,
+        "maxMs": 41.648,
+        "meanMs": 40.524,
+        "stdevMs": 0.896,
+        "p95Ms": 41.538
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-read-c1",
+      "label": "parallel batch read, concurrency 1",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 1,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 54.82,
+          "bytes": 67108864
+        },
+        {
+          "ms": 54.065,
+          "bytes": 67108864
+        },
+        {
+          "ms": 53.716,
+          "bytes": 67108864
+        },
+        {
+          "ms": 52.871,
+          "bytes": 67108864
+        },
+        {
+          "ms": 53.696,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 53.716,
+        "minMs": 52.871,
+        "maxMs": 54.82,
+        "meanMs": 53.834,
+        "stdevMs": 0.705,
+        "p95Ms": 54.669
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-write-c2",
+      "label": "parallel batch write, concurrency 2",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 2,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 51.773,
+          "bytes": 67108864
+        },
+        {
+          "ms": 82.918,
+          "bytes": 67108864
+        },
+        {
+          "ms": 20.574,
+          "bytes": 67108864
+        },
+        {
+          "ms": 58.42,
+          "bytes": 67108864
+        },
+        {
+          "ms": 21.16,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 51.773,
+        "minMs": 20.574,
+        "maxMs": 82.918,
+        "meanMs": 46.969,
+        "stdevMs": 26.502,
+        "p95Ms": 78.018
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-read-c2",
+      "label": "parallel batch read, concurrency 2",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 2,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 28.319,
+          "bytes": 67108864
+        },
+        {
+          "ms": 27.466,
+          "bytes": 67108864
+        },
+        {
+          "ms": 27.017,
+          "bytes": 67108864
+        },
+        {
+          "ms": 28.614,
+          "bytes": 67108864
+        },
+        {
+          "ms": 28.657,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 28.319,
+        "minMs": 27.017,
+        "maxMs": 28.657,
+        "meanMs": 28.015,
+        "stdevMs": 0.735,
+        "p95Ms": 28.648
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-write-c4",
+      "label": "parallel batch write, concurrency 4",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 4,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 14.931,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.375,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.147,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.151,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.404,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 14.375,
+        "minMs": 14.147,
+        "maxMs": 14.931,
+        "meanMs": 14.402,
+        "stdevMs": 0.32,
+        "p95Ms": 14.826
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-read-c4",
+      "label": "parallel batch read, concurrency 4",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 4,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 16.279,
+          "bytes": 67108864
+        },
+        {
+          "ms": 16.389,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.765,
+          "bytes": 67108864
+        },
+        {
+          "ms": 16.6,
+          "bytes": 67108864
+        },
+        {
+          "ms": 16.691,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 16.389,
+        "minMs": 14.765,
+        "maxMs": 16.691,
+        "meanMs": 16.145,
+        "stdevMs": 0.789,
+        "p95Ms": 16.673
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-write-c8",
+      "label": "parallel batch write, concurrency 8",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 8,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 12.863,
+          "bytes": 67108864
+        },
+        {
+          "ms": 12.89,
+          "bytes": 67108864
+        },
+        {
+          "ms": 12.395,
+          "bytes": 67108864
+        },
+        {
+          "ms": 12.33,
+          "bytes": 67108864
+        },
+        {
+          "ms": 12.267,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 12.395,
+        "minMs": 12.267,
+        "maxMs": 12.89,
+        "meanMs": 12.549,
+        "stdevMs": 0.303,
+        "p95Ms": 12.885
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-read-c8",
+      "label": "parallel batch read, concurrency 8",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 8,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 13.283,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.698,
+          "bytes": 67108864
+        },
+        {
+          "ms": 13.64,
+          "bytes": 67108864
+        },
+        {
+          "ms": 13.087,
+          "bytes": 67108864
+        },
+        {
+          "ms": 15.131,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 13.64,
+        "minMs": 13.087,
+        "maxMs": 15.131,
+        "meanMs": 13.968,
+        "stdevMs": 0.9,
+        "p95Ms": 15.044
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-write-c16",
+      "label": "parallel batch write, concurrency 16",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 16,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 12.946,
+          "bytes": 67108864
+        },
+        {
+          "ms": 12.737,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.281,
+          "bytes": 67108864
+        },
+        {
+          "ms": 12.82,
+          "bytes": 67108864
+        },
+        {
+          "ms": 13.063,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 12.946,
+        "minMs": 12.737,
+        "maxMs": 14.281,
+        "meanMs": 13.169,
+        "stdevMs": 0.634,
+        "p95Ms": 14.037
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-read-c16",
+      "label": "parallel batch read, concurrency 16",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 16,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 14.39,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.876,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.696,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.949,
+          "bytes": 67108864
+        },
+        {
+          "ms": 13.911,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 14.696,
+        "minMs": 13.911,
+        "maxMs": 14.949,
+        "meanMs": 14.564,
+        "stdevMs": 0.424,
+        "p95Ms": 14.934
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-write-c24",
+      "label": "parallel batch write, concurrency 24",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 24,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 16.516,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.274,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.604,
+          "bytes": 67108864
+        },
+        {
+          "ms": 15.053,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.322,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 14.604,
+        "minMs": 14.274,
+        "maxMs": 16.516,
+        "meanMs": 14.954,
+        "stdevMs": 0.927,
+        "p95Ms": 16.223
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-read-c24",
+      "label": "parallel batch read, concurrency 24",
+      "group": "concurrency",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 24,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 4
+      },
+      "runs": [
+        {
+          "ms": 13.766,
+          "bytes": 67108864
+        },
+        {
+          "ms": 15.434,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.416,
+          "bytes": 67108864
+        },
+        {
+          "ms": 13.764,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.76,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 14.416,
+        "minMs": 13.764,
+        "maxMs": 15.434,
+        "meanMs": 14.428,
+        "stdevMs": 0.707,
+        "p95Ms": 15.299
+      },
+      "notes": []
+    },
+    {
+      "id": "batch-write-c1-uv24",
+      "label": "parallel batch write, concurrency 1",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 1,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 43.213,
+          "bytes": 67108864
+        },
+        {
+          "ms": 41.479,
+          "bytes": 67108864
+        },
+        {
+          "ms": 43.014,
+          "bytes": 67108864
+        },
+        {
+          "ms": 43.888,
+          "bytes": 67108864
+        },
+        {
+          "ms": 43.724,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 43.213,
+        "minMs": 41.479,
+        "maxMs": 43.888,
+        "meanMs": 43.064,
+        "stdevMs": 0.955,
+        "p95Ms": 43.855
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "batch-read-c1-uv24",
+      "label": "parallel batch read, concurrency 1",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 1,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 61.253,
+          "bytes": 67108864
+        },
+        {
+          "ms": 62.406,
+          "bytes": 67108864
+        },
+        {
+          "ms": 58.781,
+          "bytes": 67108864
+        },
+        {
+          "ms": 61.294,
+          "bytes": 67108864
+        },
+        {
+          "ms": 61.747,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 61.294,
+        "minMs": 58.781,
+        "maxMs": 62.406,
+        "meanMs": 61.096,
+        "stdevMs": 1.375,
+        "p95Ms": 62.274
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "batch-write-c2-uv24",
+      "label": "parallel batch write, concurrency 2",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 2,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 23.706,
+          "bytes": 67108864
+        },
+        {
+          "ms": 23.115,
+          "bytes": 67108864
+        },
+        {
+          "ms": 22.867,
+          "bytes": 67108864
+        },
+        {
+          "ms": 24.233,
+          "bytes": 67108864
+        },
+        {
+          "ms": 23.29,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 23.29,
+        "minMs": 22.867,
+        "maxMs": 24.233,
+        "meanMs": 23.442,
+        "stdevMs": 0.538,
+        "p95Ms": 24.128
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "batch-read-c2-uv24",
+      "label": "parallel batch read, concurrency 2",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 2,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 32.118,
+          "bytes": 67108864
+        },
+        {
+          "ms": 32.698,
+          "bytes": 67108864
+        },
+        {
+          "ms": 32.626,
+          "bytes": 67108864
+        },
+        {
+          "ms": 33.228,
+          "bytes": 67108864
+        },
+        {
+          "ms": 31.714,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 32.626,
+        "minMs": 31.714,
+        "maxMs": 33.228,
+        "meanMs": 32.477,
+        "stdevMs": 0.58,
+        "p95Ms": 33.122
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "batch-write-c4-uv24",
+      "label": "parallel batch write, concurrency 4",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 4,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 17.912,
+          "bytes": 67108864
+        },
+        {
+          "ms": 16.704,
+          "bytes": 67108864
+        },
+        {
+          "ms": 151.722,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.549,
+          "bytes": 67108864
+        },
+        {
+          "ms": 116.28,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 17.912,
+        "minMs": 14.549,
+        "maxMs": 151.722,
+        "meanMs": 63.433,
+        "stdevMs": 65.638,
+        "p95Ms": 144.634
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "batch-read-c4-uv24",
+      "label": "parallel batch read, concurrency 4",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 4,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 16.163,
+          "bytes": 67108864
+        },
+        {
+          "ms": 19.025,
+          "bytes": 67108864
+        },
+        {
+          "ms": 17.248,
+          "bytes": 67108864
+        },
+        {
+          "ms": 17.039,
+          "bytes": 67108864
+        },
+        {
+          "ms": 18.683,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 17.248,
+        "minMs": 16.163,
+        "maxMs": 19.025,
+        "meanMs": 17.632,
+        "stdevMs": 1.194,
+        "p95Ms": 18.957
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "batch-write-c8-uv24",
+      "label": "parallel batch write, concurrency 8",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 8,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 10.034,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.896,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.566,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.752,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.681,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 9.752,
+        "minMs": 9.566,
+        "maxMs": 10.034,
+        "meanMs": 9.786,
+        "stdevMs": 0.183,
+        "p95Ms": 10.006
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "batch-read-c8-uv24",
+      "label": "parallel batch read, concurrency 8",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 8,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 10.871,
+          "bytes": 67108864
+        },
+        {
+          "ms": 12.273,
+          "bytes": 67108864
+        },
+        {
+          "ms": 11.985,
+          "bytes": 67108864
+        },
+        {
+          "ms": 13.972,
+          "bytes": 67108864
+        },
+        {
+          "ms": 10.911,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 11.985,
+        "minMs": 10.871,
+        "maxMs": 13.972,
+        "meanMs": 12.002,
+        "stdevMs": 1.267,
+        "p95Ms": 13.632
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "batch-write-c16-uv24",
+      "label": "parallel batch write, concurrency 16",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 16,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 10.605,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.917,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.978,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.719,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.727,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 9.917,
+        "minMs": 9.719,
+        "maxMs": 10.605,
+        "meanMs": 9.989,
+        "stdevMs": 0.363,
+        "p95Ms": 10.48
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "batch-read-c16-uv24",
+      "label": "parallel batch read, concurrency 16",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 16,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 11.678,
+          "bytes": 67108864
+        },
+        {
+          "ms": 11.793,
+          "bytes": 67108864
+        },
+        {
+          "ms": 10.217,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.085,
+          "bytes": 67108864
+        },
+        {
+          "ms": 14.612,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 11.793,
+        "minMs": 10.217,
+        "maxMs": 14.612,
+        "meanMs": 12.477,
+        "stdevMs": 1.827,
+        "p95Ms": 14.507
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "batch-write-c24-uv24",
+      "label": "parallel batch write, concurrency 24",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 24,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 9.713,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.984,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.368,
+          "bytes": 67108864
+        },
+        {
+          "ms": 10.061,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.638,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 9.713,
+        "minMs": 9.368,
+        "maxMs": 10.061,
+        "meanMs": 9.753,
+        "stdevMs": 0.279,
+        "p95Ms": 10.046
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "batch-read-c24-uv24",
+      "label": "parallel batch read, concurrency 24",
+      "group": "concurrency-uv",
+      "bytes": 67108864,
+      "params": {
+        "concurrency": 24,
+        "fileCount": 64,
+        "fileBytes": 1048576,
+        "uvThreadpool": 24
+      },
+      "runs": [
+        {
+          "ms": 9.952,
+          "bytes": 67108864
+        },
+        {
+          "ms": 12.011,
+          "bytes": 67108864
+        },
+        {
+          "ms": 12.128,
+          "bytes": 67108864
+        },
+        {
+          "ms": 9.28,
+          "bytes": 67108864
+        },
+        {
+          "ms": 11.057,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 11.057,
+        "minMs": 9.28,
+        "maxMs": 12.128,
+        "meanMs": 10.886,
+        "stdevMs": 1.254,
+        "p95Ms": 12.105
+      },
+      "notes": [
+        "child process with UV_THREADPOOL_SIZE=24"
+      ]
+    },
+    {
+      "id": "durability-buffered",
+      "label": "durability policy: buffered",
+      "group": "durability",
+      "bytes": 67108864,
+      "params": {
+        "policy": "buffered",
+        "fileCount": 32
+      },
+      "runs": [
+        {
+          "ms": 37.528,
+          "bytes": 67108864
+        },
+        {
+          "ms": 37.023,
+          "bytes": 67108864
+        },
+        {
+          "ms": 35.923,
+          "bytes": 67108864
+        },
+        {
+          "ms": 37.633,
+          "bytes": 67108864
+        },
+        {
+          "ms": 35.888,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 37.023,
+        "minMs": 35.888,
+        "maxMs": 37.633,
+        "meanMs": 36.799,
+        "stdevMs": 0.848,
+        "p95Ms": 37.612
+      },
+      "notes": []
+    },
+    {
+      "id": "durability-fsync-each",
+      "label": "durability policy: fsync-per-file",
+      "group": "durability",
+      "bytes": 67108864,
+      "params": {
+        "policy": "fsync-per-file",
+        "fileCount": 32
+      },
+      "runs": [
+        {
+          "ms": 204.804,
+          "bytes": 67108864
+        },
+        {
+          "ms": 214.377,
+          "bytes": 67108864
+        },
+        {
+          "ms": 200.967,
+          "bytes": 67108864
+        },
+        {
+          "ms": 204.714,
+          "bytes": 67108864
+        },
+        {
+          "ms": 205.708,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 204.804,
+        "minMs": 200.967,
+        "maxMs": 214.377,
+        "meanMs": 206.114,
+        "stdevMs": 4.965,
+        "p95Ms": 212.643
+      },
+      "notes": []
+    },
+    {
+      "id": "durability-fsync-batch",
+      "label": "durability policy: fsync-batch",
+      "group": "durability",
+      "bytes": 67108864,
+      "params": {
+        "policy": "fsync-batch",
+        "fileCount": 32
+      },
+      "runs": [
+        {
+          "ms": 196.872,
+          "bytes": 67108864
+        },
+        {
+          "ms": 210.334,
+          "bytes": 67108864
+        },
+        {
+          "ms": 203.741,
+          "bytes": 67108864
+        },
+        {
+          "ms": 198.388,
+          "bytes": 67108864
+        },
+        {
+          "ms": 196.697,
+          "bytes": 67108864
+        }
+      ],
+      "stats": {
+        "samples": 5,
+        "medianMs": 198.388,
+        "minMs": 196.697,
+        "maxMs": 210.334,
+        "meanMs": 201.206,
+        "stdevMs": 5.848,
+        "p95Ms": 209.015
+      },
+      "notes": []
+    }
+  ]
+}

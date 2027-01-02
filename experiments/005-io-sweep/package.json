@@ -1,0 +1,15 @@
+{
+  "name": "exp-005-io-sweep",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Experiment 005: IO chunk-size, concurrency (libuv thread pool) and fsync durability sweep.",
+  "scripts": {
+    "bench": "node src/bench.mjs",
+    "smoke": "node src/bench.mjs --smoke"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "license": "MIT"
+}

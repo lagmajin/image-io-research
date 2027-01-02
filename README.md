@@ -104,18 +104,26 @@ node experiments/001-node-io-baseline/src/bench.mjs
 # Fast smoke check (tiny workload, no result files written):
 npm run smoke:001
 
+# Experiment 005 — IO parameter sweep, zero dependencies:
+node experiments/005-io-sweep/src/bench.mjs
+
 # Experiment 002 — sharp / libvips:
-cd experiments/002-sharp-encode
-npm install
-npm run bench          # full benchmark
-npm run smoke          # fast correctness check
+cd experiments/002-sharp-encode && npm install && npm run bench && cd ../..
+
+# Experiment 006 — real Kodak corpus codec + PSNR comparison:
+node scripts/fetch-corpus.mjs --update-manifest   # downloads 24 PNGs (git-ignored)
+cd experiments/006-corpus-codec && npm install && npm run bench
 ```
 
 From the repository root you can also use:
 
 ```bash
 npm run bench:001
+npm run bench:005
+npm run fetch:corpus
+npm run bench:006      # requires its own npm install first
 npm run smoke          # smoke-checks every experiment that supports it
+npm run validate       # validates committed result JSON + corpus manifest
 ```
 
 Benchmarks write machine-readable JSON and a Markdown table into each
@@ -128,10 +136,16 @@ Runtime scratch files go to `data/runtime/` (git-ignored).
 |----|------------|-------|------------------|--------|
 | [001](experiments/001-node-io-baseline/) | [Node IO baseline](experiments/001-node-io-baseline/README.md) | Node `fs`/`zlib`, zero deps | `writeFile` vs streams vs `fd` writes, `copyFile`, read strategies, fsync cost, gzip/brotli/zstd file pipelines, compression ratio | ✅ runnable, first results committed |
 | [002](experiments/002-sharp-encode/) | [sharp encode pipeline](experiments/002-sharp-encode/README.md) | Node + sharp/libvips | JPEG / mozjpeg-style / WebP / AVIF / PNG / JXL encode speed & size, encode-vs-write split, direct `toFile` vs buffer-then-write vs stream pipeline, decode speed | ✅ runnable, first results committed |
-| 003 | Native codec shootout | C++ / libjpeg-turbo, mozjpeg, libpng, oxipng, libavif, libjxl | Same images, same quality target, native timing | 📋 planned |
-| 004 | Async IO & overlap | Node worker threads / io_uring / IOCP experiments | Read/decode/encode/write overlap, queue depth, chunk size sweep | 📋 planned |
-| 005 | Batch & directory workloads | Node + native helpers | Scanning, parallelism, queueing, dedup, cache, watch | 📋 planned |
-| 006 | Quality-per-byte | SSIM/PSNR/Butteraugli-style metrics | Rate–distortion across formats and effort levels | 📋 planned |
+| [005](experiments/005-io-sweep/) | [IO chunk/concurrency/durability sweep](experiments/005-io-sweep/README.md) | Node `fs`, child process | Chunk-size knee, concurrent batch IO, libuv 4-thread pool vs `UV_THREADPOOL_SIZE=24`, buffered vs per-file/batch fsync | ✅ results committed |
+| [006](experiments/006-corpus-codec/) | [Corpus codec sweep + PSNR](experiments/006-corpus-codec/README.md) | Node + sharp/libvips + Kodak corpus | 24 real photos × 13 JPEG/WebP/AVIF/PNG settings: bytes, bpp, encode/decode ms, RGB PSNR; JSON+CSV+MD | ✅ results committed |
+| 003 | Native codec shootout | C++20 / libjpeg-turbo, mozjpeg, libpng, oxipng, libavif, libjxl | Same images, same quality target, native timing | 📋 planned |
+| 004 | Native async IO | C++20, Win32 IOCP/overlapped, io_uring | Queue depth, direct IO, cold cache, native overlap | 📋 planned |
+| 007 | Batch pipeline with worker pools | Node `worker_threads` | Read/decode/encode/write overlap, images/s, RSS, pool sizing | 📋 planned |
+| 008 | Many-small-files / tile workload | Node + native scanner | Directory scan, stat/open overhead, batching | 📋 planned |
+| 009 | Atomic export sets & fsync policy | Node + native | Temp file + rename, manifests, crash consistency | 📋 planned |
+| 010 | Content cache & dedup | Node (+ optional SQLite) | Content-addressed cache, repeated exports | 📋 planned |
+| 011 | Rust image stack comparison | Rust `image`, `turbojpeg`, `rav1e`, `oxipng` | Cross-language comparison | 💡 idea |
+| 012 | GPU / asset-streaming IO | native, GPU | DirectStorage-style pipelines | 💡 idea |
 
 The full matrix and acceptance criteria live in
 [`docs/research-plan.md`](docs/research-plan.md).
@@ -171,6 +185,22 @@ Windows 11 machine (2027-01-01). Full write-up:
 
 These are deliberately labeled synthetic/warm-cache numbers; real-corpus,
 cold-cache and batch measurements are on the roadmap.
+
+### Second round: IO sweep + real Kodak corpus
+
+- **Chunk size has a real knee**: 4 KiB fd writes reached ~109 MiB/s while
+  1–4 MiB chunks reached ~2.45 GB/s; gains flatten past ~256 KiB–1 MiB.
+- **Concurrency / libuv pool**: batch IO scales to ~8 concurrent operations;
+  raising the default 4-thread pool via `UV_THREADPOOL_SIZE=24` lifted the
+  warm-cache write peak from ~5.2 to ~6.6 GB/s in the child-process
+  comparison. Per-file fsync (~205 ms for 32 files) barely improved when
+  batched (~198 ms) — each handle still flushes.
+- **Real photos (Kodak, 24 images) at ~35 dB PSNR**: median JPEG q75 is
+  58.4 KiB (34.7 dB, 4.4 ms), WebP q75 42.0 KiB (35.1 dB, 34 ms), AVIF q55
+  32.6 KiB (35.1 dB, 185 ms); mozjpeg-style q75 is 46.1 KiB but ~8× slower
+  than stock JPEG. Full numbers and CSVs in
+  [experiment 006](experiments/006-corpus-codec/), write-up in
+  [`docs/findings/2027-01-02-io-sweep-and-corpus.md`](docs/findings/2027-01-02-io-sweep-and-corpus.md).
 
 ## Contributing
 

@@ -5,11 +5,17 @@
   "description": "Research and experiments on image file IO through compressed export: read, decode, transform, encode, write, verify.",
   "type": "module",
   "scripts": {
+    "fetch:corpus": "node scripts/fetch-corpus.mjs",
     "bench:001": "node experiments/001-node-io-baseline/src/bench.mjs",
-    "smoke:001": "node experiments/001-node-io-baseline/src/bench.mjs --smoke --no-save",
+    "smoke:001": "node experiments/001-node-io-baseline/src/bench.mjs --smoke",
     "bench:002": "npm --prefix experiments/002-sharp-encode run bench",
     "smoke:002": "npm --prefix experiments/002-sharp-encode run smoke",
-    "smoke": "npm run smoke:001 && npm run smoke:002"
+    "bench:005": "node experiments/005-io-sweep/src/bench.mjs",
+    "smoke:005": "node experiments/005-io-sweep/src/bench.mjs --smoke",
+    "bench:006": "npm --prefix experiments/006-corpus-codec run bench",
+    "smoke:006": "npm --prefix experiments/006-corpus-codec run smoke",
+    "validate": "node scripts/validate-results.mjs",
+    "smoke": "npm run smoke:001 && npm run smoke:005 && npm run smoke:002 && npm run smoke:006"
   },
   "engines": {
     "node": ">=20.19.0"

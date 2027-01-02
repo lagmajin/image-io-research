@@ -1,0 +1,18 @@
+{
+  "name": "exp-006-corpus-codec",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Experiment 006: real image corpus codec sweep with size, encode/decode time and PSNR.",
+  "scripts": {
+    "bench": "node src/bench.mjs",
+    "smoke": "node src/bench.mjs --smoke"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "license": "MIT"
+}

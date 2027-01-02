@@ -10,6 +10,8 @@ The number is permanent and matches the matrix in
 |----|-----------|----------|-------|
 | 001 | [`001-node-io-baseline/`](001-node-io-baseline/) | How do basic file IO and byte-stream compression strategies compare? | Node `fs`/`zlib`, zero dependencies |
 | 002 | [`002-sharp-encode/`](002-sharp-encode/) | What do decode → encode → write look like with sharp/libvips? | Node + sharp |
+| 005 | [`005-io-sweep/`](005-io-sweep/) | How do chunk size, concurrency, the libuv thread pool and fsync policy change IO throughput? | Node `fs` + child process |
+| 006 | [`006-corpus-codec/`](006-corpus-codec/) | On 24 real photos, what is the size/time/PSNR frontier for JPEG/WebP/AVIF/PNG? | Node + sharp + Kodak corpus |
 
 ## Anatomy of an experiment
 
